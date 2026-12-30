@@ -10,9 +10,16 @@ async function api(path, opts = {}) {
   const headers = { "Content-Type": "application/json", ...opts.headers };
   if (user) headers["Authorization"] = "Bearer " + user.id;
   const res = await fetch(API + path, { ...opts, headers });
+  let text = "";
+  try { text = await res.text(); } catch (e) {}
   let data = null;
-  try { data = await res.json(); } catch (e) { data = { text: await res.text() }; }
-  if (!res.ok) throw new Error(data.error || "Gagal " + res.status);
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!res.ok) {
+    const msg = (data && data.error) ||
+      (typeof text === "string" && text.slice(0, 200)) ||
+      "Gagal " + res.status;
+    throw new Error(msg);
+  }
   return data;
 }
 

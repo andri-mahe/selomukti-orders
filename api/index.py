@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import socket
 import sqlite3
 from datetime import date, datetime
 from urllib.parse import parse_qs, urlparse
@@ -84,7 +85,20 @@ class DB:
 
     def _pgconnect(self):
         if self._pg_conn is None or getattr(self._pg_conn, "closed", 1):
-            self._pg_conn = self._pg.connect(DATABASE_URL)
+            url = DATABASE_URL
+            # Vercel (sin1) gagal connect Supabase via IPv6 → paksa IPv4.
+            try:
+                from urllib.parse import urlparse
+                p = urlparse(url)
+                host = p.hostname
+                port = p.port or 5432
+                v4 = socket.gethostbyname(host)
+                user = p.username or ""
+                pw = p.password or ""
+                url = f"{p.scheme}://{user}:{pw}@{v4}:{port}"
+            except Exception:
+                pass
+            self._pg_conn = self._pg.connect(url)
         return self._pg_conn
 
     def close(self):
