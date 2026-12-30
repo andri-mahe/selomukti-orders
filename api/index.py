@@ -389,16 +389,7 @@ def dashboard_stats(db):
 def handle(method, path, query_string="", body=None):
     """Return (status, content_type, bytes)."""
     qs = parse_qs(query_string or "")
-    # Vercel rewrite /api/:path* -> /api/index.py?__path=:path*
-    # Ambil path asli dari __path jika tersedia (production), else PATH_INFO (lokal)
-    orig = qs.get("__path", [None])[0]
-    if orig:
-        parsed_path = "/api/" + orig
-    else:
-        parsed_path = urlparse(path).path
-        # Vercel rewrite tanpa __path: PATH_INFO berakhir .py — strip sebelum routing
-        if parsed_path.endswith(".py"):
-            parsed_path = parsed_path[:-3] or "/"
+    parsed_path = urlparse(path).path
     # normalisasi: hapus trailing slash kecuali root
     if len(parsed_path) > 1 and parsed_path.endswith("/"):
         parsed_path = parsed_path.rstrip("/")
@@ -467,13 +458,6 @@ def application(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET")
     path = environ.get("PATH_INFO", "/")
     query_string = environ.get("QUERY_STRING", "")
-    # Vercel sets x-vercel-original-url dengan path asli sebelum rewrite.
-    # Gunakan untuk routing agar /api/health tetap terdeteksi meski
-    # PATH_INFO menjadi /api/index.py setelah rewrite.
-    orig_url = environ.get("HTTP_X_VERCEL_ORIGINAL_URL", "")
-    if orig_url:
-        from urllib.parse import urlparse
-        path = urlparse(orig_url).path
     # baca body
     try:
         length = int(environ.get("CONTENT_LENGTH", "0") or 0)

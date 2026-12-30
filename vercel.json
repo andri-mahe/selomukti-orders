@@ -1,13 +1,11 @@
 {
   "version": 2,
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index.py" }
-  ],
   "functions": {
     "api/index.py": { "maxDuration": 60 }
   },
   "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index.py" },
     { "src": "/static/(.*)", "dest": "/frontend/static/$1" },
-    { "src": "/(.*)", "dest": "/frontend/index.html", "check": true }
+    { "src": "/(.*)", "dest": "/frontend/index.html" }
   ]
 }
