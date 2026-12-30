@@ -11,33 +11,45 @@
 <!-- ============ LOGIN (Figma 4.6: panel kiri navy, form kanan) ============ -->
 <section id="secLogin" class="section login-shell active">
   <div class="login-left">
-    <div class="login-badge"><span class="dot"></span>Selomukti Digital Printing</div>
-    <div class="login-logo">Selomukti</div>
-    <div class="login-tagline">Setiap pesanan, terpantau.</div>
-    <div class="login-steps">
-      <div class="login-step"><div class="n">01</div><div class="t">Belum diproses</div></div>
-      <div class="login-step"><div class="n">02</div><div class="t">Sedang dikerjakan</div></div>
-      <div class="login-step"><div class="n">03</div><div class="t">Telah selesai</div></div>
+    <div class="login-content">
+      <div class="login-badge"><span class="dot"></span>Selomukti Digital Printing</div>
+      <div class="login-logo">Selomukti</div>
+      <div class="login-tagline">Setiap pesanan, terpantau.</div>
+      <div class="login-subtitle">Catat pesanan dan pantau proses produksi dalam satu ruang kerja.</div>
+      <div class="login-stepper">
+        <div class="stepper-label">ALUR PRODUKSI</div>
+        <div class="stepper-row">
+          <div class="stepper-circle stepper-circle-01">01</div>
+          <div class="stepper-line"></div>
+          <div class="stepper-label-text">Belum diproses</div>
+        </div>
+        <div class="stepper-row">
+          <div class="stepper-circle stepper-circle-02">02</div>
+          <div class="stepper-line"></div>
+          <div class="stepper-label-text">Sedang dikerjakan</div>
+        </div>
+        <div class="stepper-row">
+          <div class="stepper-circle stepper-circle-03">03</div>
+          <div class="stepper-label-text">Telah selesai</div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="login-right">
     <div class="login-card">
-      <div class="login-title">Masuk</div>
-      <div class="login-sub">Silakan login dengan akun Anda</div>
+      <div class="login-tag">SELAMAT DATANG</div>
+      <div class="login-title">Masuk ke ruang kerja</div>
+      <div class="login-sub">Gunakan akun yang diberikan oleh admin.</div>
       <div id="loginErr" class="err"></div>
-      <div class="login-role">
-        <label><input type="radio" name="role" value="desainer" checked> Desainer / CS</label>
-        <label><input type="radio" name="role" value="produksi"> Produksi</label>
-        <label><input type="radio" name="role" value="admin"> Admin</label>
-      </div>
+      <div class="login-role-text">Desainer/CS · Produksi · Admin</div>
       <form id="loginForm">
         <div class="input-group">
           <label for="loginUser">Akun</label>
-          <input id="loginUser" type="text" placeholder="Masukkan username" required>
+          <input id="loginUser" type="text" placeholder="Masukkan akun Anda" required>
         </div>
         <div class="input-group">
           <label for="loginPass">Kata sandi</label>
-          <input id="loginPass" type="password" placeholder="Masukkan kata sandi" required>
+          <input id="loginPass" type="password" placeholder="Masukkan kata sandi Anda" required>
         </div>
         <button type="submit" class="btn-primary">Masuk</button>
       </form>
