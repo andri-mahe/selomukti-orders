@@ -41,6 +41,22 @@ a { color: var(--navy); text-decoration: none; }
 
 .login-content { padding: 49px 100px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
+/* Logo card (white bg, besar) */
+.login-logo-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: inline-block;
+  margin-bottom: 20px;
+  align-self: flex-start;
+}
+.login-logo-card img {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+}
+
 .login-badge {
   display: inline-flex;
   align-items: center;
@@ -60,9 +76,6 @@ a { color: var(--navy); text-decoration: none; }
   background: var(--pink);
 }
 
-.login-logo-img { margin-bottom: 8px; }
-.login-logo-img img { display: block; }
-
 .login-tagline {
   font-size: 56px;
   font-weight: 700;
@@ -81,47 +94,62 @@ a { color: var(--navy); text-decoration: none; }
   font-family: var(--font);
 }
 
+/* Stepper Alur Produksi: horizontal 01 → 02 → 03 */
 .login-stepper { margin-top: auto; }
 .stepper-label {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: #C2E3EF;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
   font-family: var(--font);
 }
-.stepper-row {
+.stepper-track {
   display: flex;
+  align-items: flex-start;
+}
+.stepper-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  position: relative;
+}
+.stepper-item + .stepper-item::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.35);
+  z-index: 0;
 }
 .stepper-circle {
-  width: 36px;
-  height: 36px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
   color: var(--ink);
   font-family: var(--font);
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
 }
 .stepper-circle-01 { background: var(--step-circle-01); }
-.stepper-circle-02 { background: var(--step-circle-02); }
+.stepper-circle-02 { background: var(--step-circle-02); color: #fff !important; }
 .stepper-circle-03 { background: var(--step-circle-03); }
-.stepper-line {
-  flex: 1;
-  height: 1px;
-  background: var(--step-line);
-}
-.stepper-label-text {
-  font-size: 17px;
+.stepper-text {
+  font-size: 15px;
   font-weight: 700;
   color: #fff;
+  text-align: center;
+  line-height: 1.3;
   font-family: var(--font);
-  white-space: nowrap;
 }
 
 .login-right {
