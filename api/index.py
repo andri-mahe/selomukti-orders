@@ -467,6 +467,13 @@ def application(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET")
     path = environ.get("PATH_INFO", "/")
     query_string = environ.get("QUERY_STRING", "")
+    # Vercel sets x-vercel-original-url dengan path asli sebelum rewrite.
+    # Gunakan untuk routing agar /api/health tetap terdeteksi meski
+    # PATH_INFO menjadi /api/index.py setelah rewrite.
+    orig_url = environ.get("HTTP_X_VERCEL_ORIGINAL_URL", "")
+    if orig_url:
+        from urllib.parse import urlparse
+        path = urlparse(orig_url).path
     # baca body
     try:
         length = int(environ.get("CONTENT_LENGTH", "0") or 0)
