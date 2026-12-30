@@ -389,12 +389,16 @@ def dashboard_stats(db):
 def handle(method, path, query_string="", body=None):
     """Return (status, content_type, bytes)."""
     qs = parse_qs(query_string or "")
-    parsed_path = urlparse(path).path
-    # Vercel rewrite /api/(:path*) -> /api/index.py membuat PATH_INFO
-    # berakhir .py (contoh /api/index.py). Strip .py sebelum routing,
-    # atau semua route 404 di production.
-    if parsed_path.endswith(".py"):
-        parsed_path = parsed_path[:-3] or "/"
+    # Vercel rewrite /api/:path* -> /api/index.py?__path=:path*
+    # Ambil path asli dari __path jika tersedia (production), else PATH_INFO (lokal)
+    orig = qs.get("__path", [None])[0]
+    if orig:
+        parsed_path = "/api/" + orig
+    else:
+        parsed_path = urlparse(path).path
+        # Vercel rewrite tanpa __path: PATH_INFO berakhir .py — strip sebelum routing
+        if parsed_path.endswith(".py"):
+            parsed_path = parsed_path[:-3] or "/"
     # normalisasi: hapus trailing slash kecuali root
     if len(parsed_path) > 1 and parsed_path.endswith("/"):
         parsed_path = parsed_path.rstrip("/")
