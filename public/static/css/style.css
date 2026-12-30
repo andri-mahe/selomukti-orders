@@ -60,7 +60,8 @@ a { color: var(--navy); text-decoration: none; }
   background: var(--pink);
 }
 
-.login-logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; line-height: 1.25; font-family: var(--font); }
+.login-logo-img { margin-bottom: 8px; }
+.login-logo-img img { display: block; }
 
 .login-tagline {
   font-size: 56px;
