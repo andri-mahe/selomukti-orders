@@ -313,7 +313,7 @@ def list_produksi(db, qs):
     return _json(rows)
 
 
-def patch_produksi(db, produksi_id, data):
+def patch_produksi(db, pesanan_id, data):
     sets, args = [], []
     if "current_step" in data:
         sets.append("current_step=?"); args.append(data["current_step"])
@@ -321,10 +321,48 @@ def patch_produksi(db, produksi_id, data):
         sets.append("catatan=?"); args.append(data["catatan"])
     if not sets:
         return _error("tidak ada field yang diupdate", 400)
-    sets.append("updated_at=?"); args.append(_now()); args.append(produksi_id)
-    db.execute("UPDATE md_produksi SET " + ", ".join(sets) + " WHERE id=?", tuple(args))
+    sets.append("updated_at=?"); args.append(_now()); args.append(pesanan_id)
+    # Upsert: cek dulu apakah row sudah ada
+    existing = db.fetchone("SELECT id FROM md_produksi WHERE pesanan_id=?", (pesanan_id,))
+    if existing:
+        db.execute(
+            "UPDATE md_produksi SET " + ", ".join(sets) + " WHERE pesanan_id=?",
+            tuple(args))
+    else:
+        cols = ["id", "pesanan_id", "current_step", "catatan", "updated_at"]
+        vals = [_uuid(), pesanan_id,
+                data.get("current_step", "01"),
+                data.get("catatan", ""),
+                _now()]
+        db.execute(
+            "INSERT INTO md_produksi(" + ", ".join(cols) + ") VALUES(" +
+            ", ".join(["?"] * len(cols)) + ")", tuple(vals))
     db.commit()
     return _json({"ok": True})
+
+
+def post_produksi_step(db, data):
+    """Upsert langkah produksi + sinkronkan status_alur pada md_pesanan."""
+    pesanan_id = data.get("pesanan_id")
+    step = data.get("current_step", "01")
+    catatan = data.get("catatan", "")
+    if not pesanan_id:
+        return _error("pesanan_id wajib diisi", 400)
+    # Upsert md_produksi: cek dulu apakah row sudah ada
+    existing = db.fetchone("SELECT id FROM md_produksi WHERE pesanan_id=?", (pesanan_id,))
+    if existing:
+        db.execute(
+            "UPDATE md_produksi SET current_step=?, catatan=?, updated_at=? WHERE pesanan_id=?",
+            (step, catatan, _now(), pesanan_id))
+    else:
+        db.execute(
+            "INSERT INTO md_produksi(id, pesanan_id, current_step, catatan, updated_at) "
+            "VALUES(?,?,?,?,?)",
+            (_uuid(), pesanan_id, step, catatan, _now()))
+    # Sinkronkan status_alur pada md_pesanan
+    db.execute("UPDATE md_pesanan SET status_alur=? WHERE id=?", (step, pesanan_id))
+    db.commit()
+    return _json({"ok": True, "pesanan_id": pesanan_id, "current_step": step})
 
 
 # ---------------- dashboard ----------------
@@ -352,6 +390,11 @@ def handle(method, path, query_string="", body=None):
     """Return (status, content_type, bytes)."""
     qs = parse_qs(query_string or "")
     parsed_path = urlparse(path).path
+    # Vercel rewrite /api/(:path*) -> /api/index.py membuat PATH_INFO
+    # berakhir .py (contoh /api/index.py). Strip .py sebelum routing,
+    # atau semua route 404 di production.
+    if parsed_path.endswith(".py"):
+        parsed_path = parsed_path[:-3] or "/"
     # normalisasi: hapus trailing slash kecuali root
     if len(parsed_path) > 1 and parsed_path.endswith("/"):
         parsed_path = parsed_path.rstrip("/")
@@ -402,6 +445,8 @@ def handle(method, path, query_string="", body=None):
         m = re.match(r"^/api/produksi/([^/]+)$", parsed_path)
         if m and method == "PATCH":
             return patch_produksi(db, m.group(1), _body(qs, body))
+        if parsed_path == "/api/produksi/step" and method == "POST":
+            return post_produksi_step(db, _body(qs, body))
 
         # dashboard
         if parsed_path == "/api/dashboard/stats" and method == "GET":
