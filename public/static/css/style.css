@@ -534,6 +534,26 @@ tr:hover td { background: var(--card-bg-hover); }
   overflow-y: auto;
 }
 
+/* Error message */
+.err { color: #dc2626; font-size: 14px; font-family: var(--font); margin-bottom: 12px; min-height: 0; }
+
+/* Select in table rows */
+.prio-sel {
+  padding: 6px 8px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+/* Action group */
+.action-group { display: flex; gap: 6px; align-items: center; }
+
+/* Small label inside stat value */
+.stat-card .label { font-size: 15px; font-weight: 400; color: var(--muted); font-family: var(--font); }
+
 /* Mobile */
 @media (max-width: 768px) {
   .app-shell { grid-template-columns: 1fr; }

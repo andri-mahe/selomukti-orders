@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selomukti Digital Printing — Pesanan &amp; Produksi</title>
-<link rel="stylesheet" href="/static/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selomukti Digital Printing — Pesanan &amp; Produksi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
 
-<!-- ============ LOGIN (Figma 4.6: panel kiri navy, form kanan) ============ -->
+<!-- ============ LOGIN ============ -->
 <section id="secLogin" class="section login-shell active">
   <div class="login-left">
     <div class="login-content">
-      <div class="login-badge"><span class="dot"></span>Selomukti Digital Printing</div>
-      <div class="login-logo">Selomukti</div>
-      <div class="login-tagline">Setiap pesanan, terpantau.</div>
-      <div class="login-subtitle">Catat pesanan dan pantau proses produksi dalam satu ruang kerja.</div>
+      <div>
+        <div class="login-badge"><span class="dot"></span>Selomukti Digital Printing</div>
+        <div class="login-logo">BUMDes Selokaton<br>Selo Mukti</div>
+        <div class="login-tagline">Setiap pesanan,<br>terpantau.</div>
+        <div class="login-subtitle">Catat pesanan dan pantau proses produksi dalam satu ruang kerja.</div>
+      </div>
       <div class="login-stepper">
         <div class="stepper-label">ALUR PRODUKSI</div>
         <div class="stepper-row">
@@ -30,6 +33,7 @@
         </div>
         <div class="stepper-row">
           <div class="stepper-circle stepper-circle-03">03</div>
+          <div class="stepper-line"></div>
           <div class="stepper-label-text">Telah selesai</div>
         </div>
       </div>
@@ -60,95 +64,157 @@
 
 <!-- ============ APP SHELL ============ -->
 <div id="secApp" class="section app-shell hidden">
+
+  <!-- Header -->
   <header class="app-header">
-    <div class="app-brand">Selomukti</div>
-    <div class="app-user">
-      <span id="appUser"></span>
-      <span class="role" id="appRole"></span>
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <div class="app-info">
+          <div class="title">Selomukti</div>
+          <div class="sub">Digital Printing &amp; Foto</div>
+        </div>
+      </div>
+      <div class="app-user-right">
+        <div class="role-tag" id="appRoleTag">
+          <span class="avatar" id="appAvatar">👤</span>
+          <span id="appRoleText">–</span>
+        </div>
+        <button id="btnLogout" class="btn small">Keluar</button>
+      </div>
     </div>
-    <button id="btnLogout" class="app-logout">Keluar</button>
   </header>
 
+  <!-- Sidebar -->
   <nav class="app-nav">
-    <div class="nav-item active" data-sec="dashboard"><span class="icon">📊</span>Dashboard</div>
-    <div class="nav-item" data-sec="pelanggan"><span class="icon">👥</span>Pelanggan</div>
-    <div class="nav-item" data-sec="pesanan"><span class="icon">🧾</span>Pesanan</div>
-    <div class="nav-item" data-sec="produksi"><span class="icon">⚙️</span>Produksi</div>
+    <div class="nav-group">
+      <span class="nav-label">Ruang Kerja</span>
+      <div class="nav-item active" data-sec="secDashboard">
+        <span class="icon">📋</span>Daftar pesanan
+      </div>
+      <div class="nav-item" data-sec="secAntrean">
+        <span class="icon">⚙️</span>Antrean produksi
+      </div>
+    </div>
+    <div class="nav-group" style="margin-top: 8px;">
+      <span class="nav-label">Akun</span>
+      <div class="nav-item" data-sec="secAkun">
+        <span class="icon">👤</span>Detail akun
+      </div>
+      <div class="nav-item" data-sec="secPrioritas">
+        <span class="icon">🚩</span>Prioritas
+      </div>
+    </div>
+    <div class="nav-group nav-logout">
+      <div class="nav-item" id="navKeluar">
+        <span class="icon">🚪</span>Keluar
+      </div>
+    </div>
   </nav>
 
+  <!-- Main Content -->
   <main class="app-main">
 
-    <!-- Dashboard -->
-    <section id="secDashboard" class="section">
-      <div class="section-title">📊 Dashboard</div>
-      <div class="grid">
-        <div class="card"><div class="v" id="statTotal">–</div><div class="l">Total Pesanan</div></div>
-        <div class="card"><div class="v" id="statPelanggan">–</div><div class="l">Total Pelanggan</div></div>
-        <div class="card"><div class="v" id="statNilai">–</div><div class="l">Total Nilai</div></div>
-        <div class="card"><div class="v" id="stat01">–</div><div class="l">01 Belum diproses</div></div>
-        <div class="card"><div class="v" id="stat02">–</div><div class="l">02 Sedang dikerjakan</div></div>
-        <div class="card"><div class="v" id="stat03">–</div><div class="l">03 Telah selesai</div></div>
+    <!-- ===== Daftar Pesanan (Dashboard) ===== -->
+    <section id="secDashboard" class="section active">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Pesanan</div>
+        <div class="page-title">Daftar pesanan</div>
+        <div class="page-sub">Catat pesanan, periksa jadwal pengambilan, dan pantau prosesnya.</div>
       </div>
 
       <div class="toolbar">
-        <button class="btn primary small" onclick="loadPesanan('tblDashboardRows')">Segarkan</button>
+        <button class="btn primary" id="btnTambahPesanan">
+          <span>✦</span> Tambah pesanan
+        </button>
+        <button class="btn" onclick="loadPesanan('tblPesananRows')">Segarkan</button>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Nomor Pesanan</th><th>Pelanggan</th><th>Layanan</th><th>Jumlah</th><th>Total</th><th>Prioritas</th><th>Status Alur</th><th>Deadline</th><th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tblDashboardRows"></tbody>
-      </table>
-    </section>
 
-    <!-- Pelanggan -->
-    <section id="secPelanggan" class="section">
-      <div class="section-title">👥 Data Pelanggan</div>
-      <div class="toolbar">
-        <button class="btn primary" onclick="document.getElementById('formPelanggan').scrollIntoView({behavior:'smooth'})">+ Tambah Pelanggan</button>
-      </div>
-      <form id="formPelanggan" class="form-card" style="margin-bottom:24px;">
-        <div id="pelangganErr" class="err"></div>
-        <div class="inputs">
-          <div class="input-group">
-            <label>Nama Pelanggan</label>
-            <input id="pNama" type="text" placeholder="Nama lengkap pelanggan" required>
-          </div>
-          <div class="input-group">
-            <label>Alamat</label>
-            <input id="pAlamat" type="text" placeholder="Alamat">
-          </div>
-          <div class="input-group" style="grid-column: span 2;">
-            <label>No. Telp</label>
-            <input id="pTelp" type="text" placeholder="Nomor telepon">
-          </div>
-          <div style="grid-column: span 2;">
-            <button type="submit" class="btn primary">Simpan Pelanggan</button>
+      <!-- Stat cards -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="icon icon-01">📦</div>
+          <div>
+            <div class="value" id="stat01">–</div>
+            <div class="label">Belum diproses</div>
           </div>
         </div>
-      </form>
-      <table>
-        <thead>
-          <tr><th>Nama</th><th>Alamat</th><th>No. Telp</th><th>Dibuat</th><th>Aksi</th></tr>
-        </thead>
-        <tbody id="tblPelangganRows"></tbody>
-      </table>
-    </section>
-
-    <!-- Pesanan -->
-    <section id="secPesanan" class="section">
-      <div class="section-title">🧾 Manajemen Pesanan</div>
-      <div class="toolbar" style="margin-bottom:16px;">
-        <span style="font-size:12px;color:var(--muted);">Filter status:</span>
-        <button class="btn small" onclick="loadPesanan('tblPesananRows','01')" id="f01">01 Belum</button>
-        <button class="btn small" onclick="loadPesanan('tblPesananRows','02')" id="f02">02 Dikerjakan</button>
-        <button class="btn small" onclick="loadPesanan('tblPesananRows','03')" id="f03">03 Selesai</button>
-        <button class="btn small" onclick="loadPesanan('tblPesananRows')">Semua</button>
+        <div class="stat-card">
+          <div class="icon icon-02">🔧</div>
+          <div>
+            <div class="value" id="stat02">–</div>
+            <div class="label">Sedang dikerjakan</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon icon-03">✅</div>
+          <div>
+            <div class="value" id="stat03">–</div>
+            <div class="label">Telah selesai</div>
+          </div>
+        </div>
       </div>
 
-      <form id="formPesanan" class="form-card" style="margin-bottom:24px;">
+      <!-- Tabel pesanan -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nomor Pesanan</th>
+              <th>Pelanggan</th>
+              <th>Layanan</th>
+              <th>Jumlah</th>
+              <th>Total</th>
+              <th>Prioritas</th>
+              <th>Status</th>
+              <th>Deadline</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblPesananRows"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="tblPesananInfo">Menampilkan –</span>
+        <span>Termasuk pesanan yang telah selesai</span>
+      </div>
+    </section>
+
+    <!-- ===== Antrean Produksi ===== -->
+    <section id="secAntrean" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Produksi</div>
+        <div class="page-title">Antrean produksi</div>
+        <div class="page-sub">Pantau dan perbarui status pekerjaan per pesanan.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pesanan</th>
+              <th>Pelanggan</th>
+              <th>Layanan</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Langkah Saat Ini</th>
+              <th>Catatan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblProduksiRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Form Tambah Pesanan ===== -->
+    <section id="secFormPesanan" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Tambah</div>
+        <div class="page-title">Tambah pesanan</div>
+        <div class="page-sub">Catat pesanan baru dan atur prioritas produksinya.</div>
+      </div>
+
+      <form id="formPesanan" class="form-card">
         <div id="pesananErr" class="err"></div>
         <div class="inputs">
           <div class="input-group">
@@ -161,7 +227,7 @@
           </div>
           <div class="input-group">
             <label>Jenis Layanan</label>
-            <select id="pLayanan" class="input">
+            <select id="pLayanan">
               <option value="">-- Pilih --</option>
               <option value="cetak_standar">Cetak Standar</option>
               <option value="cetak_extra">Cetak Extra</option>
@@ -176,7 +242,7 @@
           </div>
           <div class="input-group">
             <label>Jumlah</label>
-            <input id="pJumlah" type="number" min="0" value="1">
+            <input id="pJumlah" type="number" min="1" value="1">
           </div>
           <div class="input-group">
             <label>Harga Total</label>
@@ -184,7 +250,7 @@
           </div>
           <div class="input-group">
             <label>Prioritas</label>
-            <select id="pPrioritas" class="input">
+            <select id="pPrioritas">
               <option value="normal">Normal</option>
               <option value="tinggi">Tinggi</option>
               <option value="rendah">Rendah</option>
@@ -192,7 +258,7 @@
           </div>
           <div class="input-group">
             <label>Status Alur</label>
-            <select id="pStatus" class="input">
+            <select id="pStatus">
               <option value="01">01 Belum diproses</option>
               <option value="02">02 Sedang dikerjakan</option>
               <option value="03">03 Telah selesai</option>
@@ -202,61 +268,121 @@
             <label>Deadline</label>
             <input id="pDeadline" type="date">
           </div>
-          <div style="grid-column: span 2;">
-            <button type="submit" class="btn primary">Simpan Pesanan</button>
-          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <button type="button" class="btn" id="btnBatalForm">Batal</button>
+          <button type="submit" class="btn primary">Simpan Pesanan</button>
         </div>
       </form>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Nomor Pesanan</th><th>Pelanggan</th><th>Layanan</th><th>Ukuran</th><th>Jumlah</th><th>Total</th><th>Prioritas</th><th>Status</th><th>Deadline</th><th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tblPesananRows"></tbody>
-      </table>
     </section>
 
-    <!-- Edit Pesanan Modal -->
-    <div id="editModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;">
-      <div class="form-card" style="max-width:560px;">
-        <div class="section-title" style="margin-bottom:16px;">✏️ Edit Pesanan</div>
-        <form id="formEdit">
-          <div class="inputs">
-            <div class="input-group" style="grid-column:span 2;"><label>ID</label><input id="eId" type="text" readonly style="background:#f3f4f6;"></div>
-            <div class="input-group" style="grid-column:span 2;"><label>Nomor Pesanan</label><input id="eNomor" type="text" readonly></div>
-            <div class="input-group"><label>Nama Pelanggan</label><input id="eCust" type="text" required></div>
-            <div class="input-group"><label>Jenis Layanan</label><input id="eLayanan" type="text"></div>
-            <div class="input-group"><label>Ukuran</label><input id="eUkuran" type="text"></div>
-            <div class="input-group"><label>Jumlah</label><input id="eJumlah" type="number" min="0"></div>
-            <div class="input-group"><label>Harga Total</label><input id="eHarga" type="number" min="0" step="any"></div>
-            <div class="input-group"><label>Prioritas</label><select id="ePrioritas" class="input"><option value="normal">Normal</option><option value="tinggi">Tinggi</option><option value="rendah">Rendah</option></select></div>
-            <div class="input-group"><label>Status Alur</label><select id="eStatus" class="input"><option value="01">01 Belum diproses</option><option value="02">02 Sedang dikerjakan</option><option value="03">03 Telah selesai</option></select></div>
-            <div class="input-group"><label>Deadline</label><input id="eDeadline" type="date"></div>
-            <div class="input-group" style="grid-column:span 2;"><label>Catatan Produksi</label><textarea id="eCatatan" rows="2"></textarea></div>
-            <div style="grid-column:span 2;display:flex;gap:10px;">
-              <button type="button" class="btn" id="closeEdit">Batal</button>
-              <button type="submit" class="btn primary">Simpan Perubahan</button>
-            </div>
-          </div>
-        </form>
+    <!-- ===== Detail Akun ===== -->
+    <section id="secAkun" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Akun</div>
+        <div class="page-title">Detail akun</div>
+        <div class="page-sub">Informasi login Anda.</div>
       </div>
-    </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Nilai</th></tr></thead>
+          <tbody id="tblAkunRows"></tbody>
+        </table>
+      </div>
+    </section>
 
-    <!-- Produksi -->
-    <section id="secProduksi" class="section">
-      <div class="section-title">⚙️ Pemantauan Produksi</div>
-      <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Ubah langkah produksi per pesanan. Alur: 01 → 02 → 03</p>
-      <table>
-        <thead>
-          <tr><th>Pesanan</th><th>Pelanggan</th><th>Layanan</th><th>Total</th><th>Status</th><th>Langkah Saat Ini</th><th>Catatan</th><th>Terupdate</th><th>Aksi</th></tr>
-        </thead>
-        <tbody id="tblProduksiRows"></tbody>
-      </table>
+    <!-- ===== Prioritas ===== -->
+    <section id="secPrioritas" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja</div>
+        <div class="page-title">Pengaturan prioritas</div>
+        <div class="page-sub">Kelola prioritas pesanan yang sedang berjalan.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pesanan</th>
+              <th>Pelanggan</th>
+              <th>Prioritas</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblPrioritasRows"></tbody>
+        </table>
+      </div>
     </section>
 
   </main>
+
+  <!-- Modal Edit Pesanan -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div style="font-size:24px;font-weight:700;color:var(--ink);margin-bottom:16px;">✏️ Edit Pesanan</div>
+      <form id="formEdit">
+        <div class="inputs">
+          <div class="input-group" style="grid-column: span 2;">
+            <label>ID</label>
+            <input id="eId" type="text" readonly style="background:#f3f4f6;">
+          </div>
+          <div class="input-group" style="grid-column: span 2;">
+            <label>Nomor Pesanan</label>
+            <input id="eNomor" type="text" readonly>
+          </div>
+          <div class="input-group">
+            <label>Nama Pelanggan</label>
+            <input id="eCust" type="text" required>
+          </div>
+          <div class="input-group">
+            <label>Jenis Layanan</label>
+            <input id="eLayanan" type="text">
+          </div>
+          <div class="input-group">
+            <label>Ukuran</label>
+            <input id="eUkuran" type="text">
+          </div>
+          <div class="input-group">
+            <label>Jumlah</label>
+            <input id="eJumlah" type="number" min="0">
+          </div>
+          <div class="input-group">
+            <label>Harga Total</label>
+            <input id="eHarga" type="number" min="0" step="any">
+          </div>
+          <div class="input-group">
+            <label>Prioritas</label>
+            <select id="ePrioritas">
+              <option value="normal">Normal</option>
+              <option value="tinggi">Tinggi</option>
+              <option value="rendah">Rendah</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Status Alur</label>
+            <select id="eStatus">
+              <option value="01">01 Belum diproses</option>
+              <option value="02">02 Sedang dikerjakan</option>
+              <option value="03">03 Telah selesai</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Deadline</label>
+            <input id="eDeadline" type="date">
+          </div>
+          <div class="input-group" style="grid-column: span 2;">
+            <label>Catatan Produksi</label>
+            <textarea id="eCatatan" rows="2"></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button type="button" class="btn" id="closeEdit">Batal</button>
+          <button type="submit" class="btn primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 </div>
 
 <script src="/static/js/app.js"></script>
