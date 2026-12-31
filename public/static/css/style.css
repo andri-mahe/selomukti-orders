@@ -232,7 +232,7 @@ a { color: var(--navy); text-decoration: none; }
 }
 
 /* ===== App shell (Figma 02-07) ===== */
-.app-shell { display: grid; grid-template-columns: 228px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
+.app-shell { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; }
 
 /* Header */
 .app-header {
@@ -500,11 +500,15 @@ a { color: var(--navy); text-decoration: none; }
   overflow: hidden;
 }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 12px 16px; text-align: left; font-size: 14px; border-bottom: 1px solid var(--line); font-family: var(--font); }
+th, td { padding: 12px 16px; text-align: left; font-size: 14px; border-bottom: 1px solid var(--line); font-family: var(--font); vertical-align: middle; }
 th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 14px; }
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: var(--card-bg-hover); }
 .td-id { font-size: 18px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.td-id strong { font-size: 18px; font-weight: 700; }
+.td-id .td-customer { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--muted); }
+/* Sel td-id pakai flex column biar tinggi konsisten dgn sel lain */
+.td-id { display: table-cell; }
 .td-customer { font-size: 16px; font-weight: 400; color: var(--muted); }
 .td-date { font-size: 17px; font-weight: 400; color: var(--ink); }
 .td-amount { font-size: 15px; font-weight: 400; color: var(--muted); }
@@ -526,7 +530,7 @@ tr:hover td { background: var(--card-bg-hover); }
 .tag-03 { background: #E5F4EB; color: #1F6B41; }
 .tag-priority { background: #FFF1D6; color: #895211; }
 
-.action-group { display: flex; gap: 8px; }
+.action-group { display: flex; gap: 8px; align-items: center; }
 
 /* Tombol aksi tabel */
 .btn-text { background: none; border: 1px solid var(--navy-dark); color: var(--navy-dark); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; }
@@ -669,7 +673,7 @@ tr:hover td { background: var(--card-bg-hover); }
 
 /* Nav divider & footer */
 .nav-divider { height: 1px; background: var(--line); margin: 16px 12px; }
-.nav-footer { padding: 16px 16px 8px; margin-top: auto; }
+.nav-footer { padding: 16px 16px 8px; margin-top: 0; }
 .nav-footer-name { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: var(--ink); }
 .nav-footer-sub { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 2px; }
 
