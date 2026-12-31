@@ -47,7 +47,6 @@ function navTo(sectionId) {
   if (navBtn) navBtn.classList.add("active");
   // update header user
   if (user) {
-    el("appRoleText").textContent = user.username + " · " + user.role;
     el("appAvatar").textContent = user.username.charAt(0).toUpperCase();
   }
 }
@@ -93,7 +92,6 @@ el("loginForm").onsubmit = async (ev) => {
 };
 
 /* ---------- Logout ---------- */
-el("btnLogout").onclick = logout;
 el("navKeluar").onclick = logout;
 function logout() {
   user = null;
