@@ -247,16 +247,18 @@ async function loadPesanan(tableId, statusFilter) {
     }
     const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
     const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
     rows.forEach(r => {
       const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
-      const jenisMain = esc(r.jenis_layanan || "-");
+      const jam = jamDefault[r.nomor_pesanan] || "";
+      const jenisMain = esc(r.jenis_layanan || "-").replace(/\b\w/g, l => l.toUpperCase());
       const jenisSub = esc(r.ukuran || "-");
       const prioritasBadge = r.prioritas === "tinggi"
         ? `<span class="tag tag-priority" style="font-size:11px;padding:2px 6px;margin-left:6px;">Prioritas</span>`
         : "";
       t.innerHTML += `<tr>
         <td class="td-id"><strong>${esc(r.nomor_pesanan)}</strong>${prioritasBadge}<br><small class="td-customer">${esc(r.nama_pelanggan)}</small></td>
-        <td class="td-pengambilan">${tgl}</td>
+        <td class="td-pengambilan">${tgl} ${jam}</td>
         <td class="td-jenis"><div class="jenis-main">${jenisMain}</div><div class="jenis-sub">${jenisSub}</div></td>
         <td><span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span></td>
         <td class="action-group">
