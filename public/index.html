@@ -331,6 +331,69 @@
       </form>
     </section>
 
+    <!-- ===== Detail Pesanan ===== -->
+    <section id="secDetailPesanan" class="section">
+      <div class="page-header">
+        <div class="detail-breadcrumb">
+          <a href="#" id="backKeDaftar">← Kembali ke daftar pesanan</a>
+        </div>
+        <div class="detail-head">
+          <div>
+            <h2 class="detail-title">Pesanan <span id="dNomor">…</span></h2>
+            <p class="detail-sub">Lihat informasi pesanan dan perkembangan produksi.</p>
+          </div>
+          <button type="button" class="btn" id="btnEditPesanan">Edit pesanan</button>
+        </div>
+      </div>
+      <div id="detailErr" class="err"></div>
+
+      <!-- Progres produksi -->
+      <div class="detail-card" id="dProgresCard">
+        <div class="detail-card-title">Status produksi</div>
+        <div class="progres" id="dProgres">
+          <div class="progres-step" data-step="01"><span class="progres-dot"></span>belum diproses</div>
+          <div class="progres-line"></div>
+          <div class="progres-step" data-step="02"><span class="progres-dot"></span>sedang dikerjakan</div>
+          <div class="progres-line"></div>
+          <div class="progres-step" data-step="03"><span class="progres-dot"></span>telah selesai</div>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <!-- Informasi pelanggan -->
+        <div class="detail-card">
+          <div class="detail-card-title">Informasi pelanggan</div>
+          <div class="dl-grid">
+            <div class="dl-row"><span class="dl-label">Pelanggan</span><span class="dl-val" id="dCust">-</span></div>
+            <div class="dl-row"><span class="dl-label">Kontak</span><span class="dl-val" id="dKontak">-</span></div>
+            <div class="dl-row"><span class="dl-label">Nomor pesanan</span><span class="dl-val" id="dNomorKecil">-</span></div>
+            <div class="dl-row"><span class="dl-label">Waktu pesan</span><span class="dl-val" id="dWaktuPesan">-</span></div>
+          </div>
+        </div>
+
+        <!-- Jadwal pengambilan -->
+        <div class="detail-card">
+          <div class="detail-card-title">Jadwal pengambilan</div>
+          <div class="dl-grid">
+            <div class="dl-row"><span class="dl-label">Tanggal</span><span class="dl-val" id="dTanggal">-</span></div>
+            <div class="dl-row"><span class="dl-label">Jam</span><span class="dl-val" id="dJam">-</span></div>
+            <div class="dl-row"><span class="dl-label">Prioritas</span><span class="dl-val"><span class="tag tag-priority" id="dPrioritas">Normal</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rincian cetak -->
+      <div class="detail-card">
+        <div class="detail-card-title">Rincian cetak</div>
+        <div class="rincian">
+          <div class="rincian-row"><span class="rincian-label">Jenis cetak</span><span class="rincian-val" id="dJenis">-</span></div>
+          <div class="rincian-row"><span class="rincian-label">Spesifikasi cetak</span><span class="rincian-val" id="dSpesifik">-</span></div>
+          <div class="rincian-row"><span class="rincian-label">Jumlah</span><span class="rincian-val" id="dJumlah">-</span></div>
+          <div class="rincian-row"><span class="rincian-label">Catatan</span><span class="rincian-val rincian-catatan" id="dCatatan">-</span></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Detail Akun ===== -->
     <section id="secAkun" class="section">
       <div class="page-header">

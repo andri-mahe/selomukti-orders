@@ -279,7 +279,7 @@ async function loadPesanan(tableId, statusFilter) {
         <td class="td-jenis"><div class="jenis-main">${jenisMain}</div><div class="jenis-sub">${jenisSub}</div></td>
         <td>${statusTag}</td>
         <td><div class="action-group">
-          <button class="btn-text" onclick="editPesanan('${r.id}')">Detail</button>
+          <button class="btn-text" onclick="detailPesanan('${r.id}')">Detail</button>
           <button class="btn edit" onclick="editPesanan('${r.id}')">Edit</button>
         </div></td>
       </tr>`;
@@ -290,6 +290,60 @@ async function loadPesanan(tableId, statusFilter) {
     if (info) info.textContent = msg;
     if (info2) info2.textContent = msg;
   } catch (e) { console.error(e); }
+}
+
+/* ---------- Detail Pesanan ---------- */
+let _detailId = null;
+async function detailPesanan(id) {
+  _detailId = id;
+  navTo("secDetailPesanan");
+  showErr("detailErr", "");
+  el("dCust").textContent = "…";
+  try {
+    const r = await api("/pesanan/" + id);
+    renderDetail(r);
+  } catch (e) { showErr("detailErr", "Gagal muat: " + e.message); }
+}
+function renderDetail(r) {
+  const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  const fmtDT = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
+  const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
+  const jamTxt = jam ? jam.replace(":", ".") : "-";
+
+  el("dNomor").textContent = r.nomor_pesanan;
+  el("dNomorKecil").textContent = r.nomor_pesanan;
+  el("dCust").textContent = r.nama_pelanggan || "-";
+  el("dKontak").textContent = r.kontak || "-";
+  el("dWaktuPesan").textContent = r.created_at ? fmtDT.format(new Date(r.created_at)) : "-";
+  el("dTanggal").textContent = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
+  el("dJam").textContent = jamTxt;
+  el("dJenis").textContent = r.jenis_layanan || "-";
+  el("dSpesifik").textContent = r.ukuran || "-";
+  el("dJumlah").textContent = (r.jumlah ? r.jumlah + " buah" : "-");
+  el("dCatatan").textContent = r.catatan || "Cetak sesuai ukuran yang tercantum.";
+  const prioEl = el("dPrioritas");
+  prioEl.textContent = (r.prioritas || "normal");
+  prioEl.className = r.prioritas === "tinggi" ? "tag tag-priority" : "tag tag-01";
+
+  // Progres produksi
+  const status = r.status_alur || "01";
+  const order = ["01","02","03"];
+  const idx = order.indexOf(status);
+  document.querySelectorAll("#dProgres .progres-step").forEach(s => {
+    const st = s.dataset.step;
+    s.classList.remove("active","done");
+    const si = order.indexOf(st);
+    if (si < idx) s.classList.add("done");
+    else if (si === idx) s.classList.add("active");
+  });
+  document.querySelectorAll("#dProgres .progres-line").forEach((ln, i) => {
+    ln.classList.toggle("done", i < idx);
+  });
+
+  // Tombol back + edit
+  el("backKeDaftar").onclick = (e) => { e.preventDefault(); navTo("secDashboard"); };
+  el("btnEditPesanan").onclick = () => editPesanan(r.id);
 }
 
 /* ---------- Modal Edit ---------- */

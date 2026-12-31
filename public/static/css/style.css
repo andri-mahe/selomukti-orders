@@ -749,3 +749,52 @@ table td { min-height: 40px; }
   .fgrid-3 { grid-template-columns: 1fr; }
   .fgrid-2 { grid-template-columns: 1fr; }
 }
+
+
+/* ===== Detail Pesanan ===== */
+.detail-breadcrumb { font-size: 13px; margin-bottom: 14px; }
+.detail-breadcrumb a { color: #00AFEF; text-decoration: none; font-weight: 600; }
+.detail-breadcrumb a:hover { text-decoration: underline; }
+.detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.detail-title { font-size: 28px; font-weight: 800; color: var(--ink); font-family: var(--font); }
+.detail-sub { font-size: 14px; color: var(--muted); margin-top: 4px; font-family: var(--font); }
+
+.detail-card {
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.detail-card-title { font-size: 15px; font-weight: 800; color: var(--ink); font-family: var(--font); margin-bottom: 14px; }
+
+/* Progres produksi */
+.progres { display: flex; align-items: center; gap: 6px; }
+.progres-step {
+  display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+  color: var(--muted); padding: 8px 14px; border-radius: 8px; background: #F5F7FA;
+  font-family: var(--font);
+}
+.progres-step .progres-dot { width: 10px; height: 10px; border-radius: 50%; background: #C9D2DE; }
+.progres-step.active { background: #00AFEF; color: #fff; }
+.progres-step.active .progres-dot { background: #fff; }
+.progres-step.done { background: #2FA05C; color: #fff; }
+.progres-step.done .progres-dot { background: #fff; }
+.progres-line { flex: 1; height: 2px; background: #D8DEE7; min-width: 30px; }
+.progres-line.done { background: #2FA05C; }
+
+/* Grid 2 kolom untuk informasi pelanggan + jadwal */
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dl-grid { display: flex; flex-direction: column; gap: 12px; }
+.dl-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.dl-label { color: var(--muted); font-weight: 600; }
+.dl-val { color: var(--ink); font-weight: 700; text-align: right; font-family: var(--font); }
+
+/* Rincian cetak */
+.rincian { display: flex; flex-direction: column; gap: 10px; }
+.rincian-row { display: grid; grid-template-columns: 160px 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rincian-row:last-child { border-bottom: none; }
+.rincian-label { color: var(--muted); font-weight: 600; }
+.rincian-val { color: var(--ink); font-weight: 700; font-family: var(--font); }
+.rincian-catatan { font-weight: 400; }
+
+@media (max-width: 860px) {
+  .detail-grid { grid-template-columns: 1fr; }
+}
