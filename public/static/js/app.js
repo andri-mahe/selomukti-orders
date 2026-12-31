@@ -55,11 +55,15 @@ function navTo(sectionId) {
 /* Toggle login vs app */
 function showApp() {
   el("secLogin").classList.add("hidden");
+  el("secLogin").classList.remove("active");
   el("secApp").classList.remove("hidden");
+  el("secApp").classList.add("active");
 }
 function showLogin() {
   el("secApp").classList.add("hidden");
+  el("secApp").classList.remove("active");
   el("secLogin").classList.remove("hidden");
+  el("secLogin").classList.add("active");
 }
 
 /* ---------- Login ---------- */
