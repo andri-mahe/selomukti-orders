@@ -269,6 +269,29 @@ a { color: var(--navy); text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
+}
+
+/* Judul aplikasi di tengah header */
+.app-header-center {
+  flex: 1;
+  text-align: center;
+  padding-left: 60px;
+}
+.app-sys-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #94A3B8;
+  font-weight: 600;
+  font-family: var(--font);
+}
+.app-sys-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.2;
 }
 .app-brand {
   display: flex;
@@ -357,11 +380,12 @@ a { color: var(--navy); text-decoration: none; }
 }
 .nav-item:hover { background: #f3f4f6; color: var(--ink); }
 .nav-item.active {
-  background: #E0F2F1;
-  color: #00695C;
-  border-left-color: #00695C;
+  background: #EBF8FF;
+  color: #006583;
+  border-left-color: #00789C;
   font-weight: 700;
 }
+.nav-item.active .icon { color: #00789C; }
 .nav-item .icon { width: 22px; text-align: center; }
 .nav-logout { margin-top: auto; padding-top: 24px; }
 
@@ -622,6 +646,30 @@ tr:hover td { background: var(--card-bg-hover); }
 .jenis-main { font-weight: 700; color: var(--ink); font-size: 15px; line-height: 1; }
 .jenis-sub { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1; margin-top: 2px; }
 
+/* Strip gradasi warna di atas header */
+.header-gradient-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(to right, #EC268F, #E0457B, #6C4FBC, #3B2D8F);
+}
+
+/* Kolom Pengambilan - dua baris */
+.td-pengambilan { line-height: 1.35; }
+.td-pengambilan .peng-date {
+  font-weight: 600; color: var(--ink); font-size: 14px; display: block;
+}
+.td-pengambilan .peng-time {
+  font-size: 13px; color: var(--muted); font-weight: 400; display: flex; align-items: center; gap: 4px; margin-top: 2px;
+}
+.td-pengambilan .peng-time::before { content: "🕐"; font-size: 11px; opacity: 0.7; }
+
+/* Nav divider & footer */
+.nav-divider { height: 1px; background: var(--line); margin: 16px 12px; }
+.nav-footer { padding: 16px 16px 8px; margin-top: auto; }
+.nav-footer-name { font-size: 13px; font-weight: 800; letter-spacing: 0.5px; color: var(--ink); }
+.nav-footer-sub { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 2px; }
+
 /* Filter bar di bawah stat cards */
 .filter-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0 24px 0; }
 .filter-row input { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; width: 260px; }
@@ -634,8 +682,3 @@ tr:hover td { background: var(--card-bg-hover); }
 .jenis-main { font-weight: 700; color: var(--ink); font-size: 15px; line-height: 1; }
 .jenis-sub { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1; margin-top: 2px; }
 
-/* Filter bar di bawah stat cards */
-.filter-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0 24px 0; }
-.filter-row input { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; width: 260px; }
-.filter-row select { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; }
-.filter-row .count-badge { font-size: 14px; color: var(--muted); margin-left: auto; }
