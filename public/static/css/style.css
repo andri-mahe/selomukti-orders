@@ -263,12 +263,10 @@ a { color: var(--navy); text-decoration: none; }
 }
 .app-header-inner {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 /* Logo & branding di kiri, dipisah garis vertikal dari judul */
