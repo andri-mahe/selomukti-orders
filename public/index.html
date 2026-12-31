@@ -233,64 +233,100 @@
         <div class="page-sub">Catat pesanan baru dan atur prioritas produksinya.</div>
       </div>
 
-      <form id="formPesanan" class="form-card">
+      <form id="formPesanan" class="form-card form-tambah">
+        <div class="form-head">
+          <div class="form-title">Tambah pesanan</div>
+          <div class="form-sub">Lengkapi data pelanggan dan rincian cetak. Kolom bertanda * wajib diisi.</div>
+        </div>
         <div id="pesananErr" class="err"></div>
-        <div class="inputs">
-          <div class="input-group">
-            <label>Nomor Pesanan</label>
-            <input id="pNomor" type="text" readonly>
-          </div>
-          <div class="input-group">
-            <label>Nama Pelanggan</label>
-            <input id="pCust" type="text" placeholder="Nama pelanggan" required>
-          </div>
-          <div class="input-group">
-            <label>Jenis Layanan</label>
-            <select id="pLayanan">
-              <option value="">-- Pilih --</option>
-              <option value="cetak_standar">Cetak Standar</option>
-              <option value="cetak_extra">Cetak Extra</option>
-              <option value="laminasi">Laminasi</option>
-              <option value="spanduk">Spanduk</option>
-              <option value="banner">Banner</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label>Ukuran</label>
-            <input id="pUkuran" type="text" placeholder="Contoh: 70 x 100 cm">
-          </div>
-          <div class="input-group">
-            <label>Jumlah</label>
-            <input id="pJumlah" type="number" min="1" value="1">
-          </div>
-          <div class="input-group">
-            <label>Harga Total</label>
-            <input id="pHarga" type="number" min="0" step="any" placeholder="Rp">
-          </div>
-          <div class="input-group">
-            <label>Prioritas</label>
-            <select id="pPrioritas">
+        <div class="form-body">
+          <div class="form-left">
+            <fieldset class="fgroup">
+              <legend>Data pelanggan &amp; pengambilan</legend>
+              <div class="fgrid fgrid-2">
+                <div class="input-group">
+                  <label>Nama pelanggan *</label>
+                  <input id="pCust" type="text" placeholder="Nama pelanggan" required>
+                </div>
+                <div class="input-group">
+                  <label>Kontak</label>
+                  <input id="pKontak" type="text" placeholder="08xx-xxxx-0004">
+                </div>
+                <div class="input-group">
+                  <label>Tanggal pengambilan *</label>
+                  <input id="pDeadline" type="date">
+                </div>
+                <div class="input-group">
+                  <label>Waktu</label>
+                  <input id="pWaktu" type="text" placeholder="09.00" maxlength="5">
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Rincian cetak</legend>
+              <div class="fgrid fgrid-3">
+                <div class="input-group">
+                  <label>Jenis cetak</label>
+                  <select id="pLayanan">
+                    <option value="MMT / spanduk">MMT / spanduk</option>
+                    <option value="stiker">Stiker</option>
+                    <option value="brosur">Brosur</option>
+                    <option value="cetak_standar">Cetak Standar</option>
+                    <option value="laminasi">Laminasi</option>
+                    <option value="banner">Banner</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Spesifikasi</label>
+                  <input id="pUkuran" type="text" placeholder="Frontlite · 2 × 1 m">
+                </div>
+                <div class="input-group">
+                  <label>Jumlah</label>
+                  <input id="pJumlah" type="number" min="1" value="1">
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Catatan (opsional)</legend>
+              <div class="input-group">
+                <textarea id="pCatatan" rows="3" placeholder="Cetak sesuai ukuran yang tercantum."></textarea>
+              </div>
+            </fieldset>
+            <input type="hidden" id="pNomor">
+            <input type="hidden" id="pHarga">
+            <select id="pPrioritas" hidden>
               <option value="normal">Normal</option>
               <option value="tinggi">Tinggi</option>
               <option value="rendah">Rendah</option>
             </select>
-          </div>
-          <div class="input-group">
-            <label>Status Alur</label>
-            <select id="pStatus">
+            <select id="pStatus" hidden>
               <option value="01">01 Belum diproses</option>
               <option value="02">02 Sedang dikerjakan</option>
               <option value="03">03 Telah selesai</option>
             </select>
           </div>
-          <div class="input-group" style="grid-column: span 2;">
-            <label>Deadline</label>
-            <input id="pDeadline" type="date">
-          </div>
-        </div>
-        <div style="display:flex; gap:10px; margin-top:20px;">
-          <button type="button" class="btn" id="btnBatalForm">Batal</button>
-          <button type="submit" class="btn primary">Simpan Pesanan</button>
+          <aside class="form-right">
+            <div class="info-card">
+              <div class="info-title">Informasi pesanan</div>
+              <div class="info-row">
+                <span class="info-label">Nomor pesanan</span>
+                <span class="info-val" id="infoNomor">Dibuat saat disimpan</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Status awal</span>
+                <span class="info-val"><span class="tag tag-01" id="infoStatus">Belum diproses</span></span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Prioritas</span>
+                <span class="info-val" id="infoPrioritas">Normal</span>
+              </div>
+              <div class="info-note">Pastikan waktu pengambilan benar.</div>
+              <div class="info-actions">
+                <button type="button" class="btn" id="btnBatalForm">Batal</button>
+                <button type="submit" class="btn primary">Simpan pesanan</button>
+              </div>
+            </div>
+          </aside>
         </div>
       </form>
     </section>

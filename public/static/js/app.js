@@ -200,24 +200,38 @@ function genNomor() {
   return "ORM-" + d + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
 }
 
+// Sinkronkan panel info kanan dgn input form
+const pPrioForm = el("pPrioritas"), pStatusForm = el("pStatus");
+const infoPrioritas = el("infoPrioritas"), infoNomor = el("infoNomor");
+function syncInfoForm() {
+  if (pPrioForm && infoPrioritas) infoPrioritas.textContent = pPrioForm.options[pPrioForm.selectedIndex].text;
+  if (infoNomor) infoNomor.textContent = el("pNomor").value || "Dibuat saat disimpan";
+}
+if (pPrioForm) { pPrioForm.addEventListener("change", syncInfoForm); pStatusForm && pStatusForm.addEventListener("change", syncInfoForm); }
+
 el("formPesanan").onsubmit = async (ev) => {
   ev.preventDefault();
   showErr("pesananErr", "");
   const btn = $("button[type=submit]", el("formPesanan"));
   btn.disabled = true;
+  const nomor = el("pNomor").value || genNomor();
+  el("pNomor").value = nomor;
   try {
     await api("/pesanan", {
       method: "POST",
       body: JSON.stringify({
-        nomor_pesanan: el("pNomor").value,
+        nomor_pesanan: nomor,
         nama_pelanggan: el("pCust").value,
+        kontak: el("pKontak") ? el("pKontak").value : null,
         jenis_layanan: el("pLayanan").value,
         ukuran: el("pUkuran").value,
         jumlah: el("pJumlah").value,
         harga_total: el("pHarga").value,
+        catatan: el("pCatatan") ? el("pCatatan").value : null,
         prioritas: el("pPrioritas").value,
         status_alur: el("pStatus").value,
-        deadline: el("pDeadline").value || null
+        deadline: el("pDeadline").value || null,
+        jam_pengambilan: el("pWaktu") ? el("pWaktu").value || null : null
       })
     });
     el("formPesanan").reset();

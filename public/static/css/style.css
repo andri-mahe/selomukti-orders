@@ -697,3 +697,55 @@ table td { min-height: 40px; }
 .jenis-main { font-weight: 700; color: var(--ink); font-size: 15px; line-height: 1; }
 .jenis-sub { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1; margin-top: 2px; }
 
+
+
+/* ===== Form Tambah Pesanan (full-width + panel kanan) ===== */
+.form-tambah { max-width: 900px; width: 100%; }
+.form-head { margin-bottom: 20px; }
+.form-title { font-size: 24px; font-weight: 800; color: var(--ink); font-family: var(--font); }
+.form-sub { font-size: 14px; color: var(--muted); margin-top: 4px; font-family: var(--font); }
+.form-body { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; }
+.form-left { display: flex; flex-direction: column; gap: 20px; }
+.form-right { }
+.fgroup {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 16px 4px 16px;
+  background: #FCFDFE;
+}
+.fgroup legend {
+  font-size: 13px; font-weight: 700; color: var(--navy-dark);
+  padding: 0 8px; font-family: var(--font);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.fgrid { display: grid; gap: 12px 16px; }
+.fgrid-2 { grid-template-columns: 1fr 1fr; }
+.fgrid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.fgroup .input-group { margin-bottom: 12px; }
+.input-group label { font-size: 13px; font-weight: 600; color: var(--ink); font-family: var(--font); }
+.input-group input, .input-group select, .input-group textarea {
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 15px; font-family: var(--font); background: #fff; width: 100%; box-sizing: border-box;
+}
+.input-group textarea { resize: vertical; min-height: 70px; }
+
+/* Panel kanan info */
+.info-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 18px;
+  background: #FCFDFE; display: flex; flex-direction: column; gap: 14px;
+}
+.info-title { font-size: 15px; font-weight: 800; color: var(--ink); font-family: var(--font); }
+.info-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; }
+.info-label { color: var(--muted); font-weight: 600; }
+.info-val { color: var(--ink); font-weight: 700; text-align: right; }
+.info-note {
+  background: #E1F4FB; border: 1px solid #00AFEF; color: #006583;
+  padding: 10px 12px; border-radius: 8px; font-size: 13px; font-family: var(--font);
+}
+.info-actions { display: flex; gap: 10px; margin-top: 6px; }
+.info-actions .btn { flex: 1; justify-content: center; padding: 10px 14px; }
+@media (max-width: 860px) {
+  .form-body { grid-template-columns: 1fr; }
+  .fgrid-3 { grid-template-columns: 1fr; }
+  .fgrid-2 { grid-template-columns: 1fr; }
+}
