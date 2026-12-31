@@ -71,6 +71,11 @@
     <div class="app-header-inner">
       <div class="app-brand">
         <img src="/static/img/logo-selomukti.png" alt="Selomukti" style="height:44px;width:auto;object-fit:contain;">
+        <div class="brand-text">
+          <div class="brand-name">BUMDes <span class="brand-red">SELOKATON</span></div>
+          <div class="brand-motto">SA SELO MUKTI</div>
+          <div class="brand-sub">Digital Printing &amp; Foto Copy</div>
+        </div>
       </div>
       <div class="app-user-right">
         <div class="role-tag" id="appRoleTag">
@@ -125,16 +130,6 @@
         <button class="btn primary" id="btnTambahPesanan">
           <span>✦</span> Tambah pesanan
         </button>
-        <div class="toolbar-right">
-          <input type="text" id="inpCari" placeholder="Cari nomor pesanan atau nama pelanggan">
-          <select id="inpStatus" class="select-sm">
-            <option value="">Semua status</option>
-            <option value="01">Belum diproses</option>
-            <option value="02">Sedang dikerjakan</option>
-            <option value="03">Telah selesai</option>
-          </select>
-          <span class="count-badge" id="tblPesananInfo">Menampilkan –</span>
-        </div>
       </div>
 
       <!-- Stat cards -->
@@ -160,6 +155,18 @@
             <div class="label">Telah selesai</div>
           </div>
         </div>
+      </div>
+
+      <!-- Search & filter -->
+      <div class="filter-row">
+        <input type="text" id="inpCari" placeholder="Cari nomor pesanan atau nama pelanggan">
+        <select id="inpStatus" class="select-sm">
+          <option value="">Semua status</option>
+          <option value="01">Belum diproses</option>
+          <option value="02">Sedang dikerjakan</option>
+          <option value="03">Telah selesai</option>
+        </select>
+        <span class="count-badge" id="tblPesananInfo">Menampilkan –</span>
       </div>
 
       <!-- Tabel pesanan -->

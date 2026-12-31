@@ -357,9 +357,9 @@ a { color: var(--navy); text-decoration: none; }
 }
 .nav-item:hover { background: #f3f4f6; color: var(--ink); }
 .nav-item.active {
-  background: #E6F7FE;
-  color: var(--navy-dark);
-  border-left-color: var(--navy-dark);
+  background: #E0F2F1;
+  color: #00695C;
+  border-left-color: #00695C;
   font-weight: 700;
 }
 .nav-item .icon { width: 22px; text-align: center; }
@@ -595,3 +595,28 @@ tr:hover td { background: var(--card-bg-hover); }
   .login-right { padding: 24px; }
   .login-content { padding: 24px; }
 }
+
+/* Brand text di header app-shell */
+.app-brand { display: flex; align-items: center; gap: 14px; }
+.app-brand .brand-text { font-family: var(--font); }
+.app-brand .brand-name { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1; }
+.app-brand .brand-red { color: #c0392b; }
+.app-brand .brand-motto { font-size: 15px; font-weight: 700; color: #455D6B; line-height: 1.1; letter-spacing: 0.2px; }
+.app-brand .brand-sub { font-size: 12px; font-style: italic; color: #1a5276; line-height: 1; margin-top: 2px; }
+
+/* Tombol Desainer/CS - pink */
+.btn.pink { background: #ec407a; color: #fff; border-color: #ec407a; }
+.btn.pink:hover { background: #d81b60; border-color: #d81b60; }
+
+/* Badge prioritas */
+.tag-priority { background: #fff4d6; color: #8a6d00; border: 1px solid #ffe082; }
+
+/* Jenis cetak dua baris di tabel */
+.jenis-main { font-weight: 700; color: var(--ink); font-size: 15px; line-height: 1; }
+.jenis-sub { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1; margin-top: 2px; }
+
+/* Filter bar di bawah stat cards */
+.filter-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0 24px 0; }
+.filter-row input { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; width: 260px; }
+.filter-row select { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; }
+.filter-row .count-badge { font-size: 14px; color: var(--muted); margin-left: auto; }
