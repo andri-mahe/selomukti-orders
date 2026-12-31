@@ -2,22 +2,22 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --navy: #053D51;          /* tombol utama, teks gelap, border aktif sidebar */
-  --navy-dark: #00789C;     /* teks nav aktif, border kiri item aktif */
-  --cyan: #00AFEF;          /* underline header kiri */
-  --pink: #EC268F;          /* underline header kanan, aksen */
-  --ink: #163849;           /* judul, teks utama */
-  --muted: #526A78;         /* teks sekunder */
-  --line: #D7E4E9;          /* border panel, input */
-  --bg: #F5F8FA;            /* bg halaman utama */
+  --navy: #053D51;
+  --navy-dark: #00789C;
+  --cyan: #00AFEF;
+  --pink: #EC268F;
+  --ink: #163849;
+  --muted: #526A78;
+  --line: #D7E4E9;
+  --bg: #F5F7FA;
   --white: #FFFFFF;
-  --tag-bg: #FDEAF3;        /* bg tag SELAMAT DATANG / role */
-  --tag-text: #9B175A;      /* teks tag */
+  --tag-bg: #FDEAF3;
+  --tag-text: #9B175A;
   --step-circle-01: #C2E3EF;
   --step-circle-02: #00AFEF;
   --step-circle-03: #A3DCC0;
-  --card-bg-hover: #EAF5F9; /* hover baris tabel */
-  --font: 'Arimo', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --card-bg-hover: #EAF5F9;
+  --font: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
 html, body { height: 100%; font-family: var(--font); background: var(--bg); color: var(--ink); }
@@ -213,12 +213,12 @@ a { color: var(--navy); text-decoration: none; }
   padding: 14px;
   border: none;
   border-radius: 8px;
-  background: var(--navy-dark);
+  background: var(--navy);
   color: #fff;
   font-size: 16px;
   font-weight: 700;
-  cursor: pointer;
   font-family: var(--font);
+  cursor: pointer;
   transition: background .2s;
 }
 .btn-primary:hover { background: #005f7a; }
@@ -443,16 +443,12 @@ a { color: var(--navy); text-decoration: none; }
   align-items: center;
   gap: 16px;
 }
-.stat-card .icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  flex-shrink: 0;
-}
-.stat-card .icon-01 { background: #E6F7FE; color: var(--navy-dark); }
+.stat-card .icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+.stat-card-01 .icon { background: #EBF8FF; color: #00695C; }
+.stat-card-02 .icon { background: #FCE7F3; color: #EC268F; }
+.stat-card-03 .icon { background: #E5F4EB; color: #1F6B41; }
+.stat-card .value { font-size: 36px; font-weight: 800; color: var(--ink); line-height: 1; }
+.stat-card .label { font-size: 15px; font-weight: 400; color: var(--muted); font-family: var(--font); }
 .stat-card .icon-02 { background: #E6F7FE; color: var(--navy-dark); }
 .stat-card .icon-03 { background: #E5F4EB; color: #1F6B41; }
 .stat-card .value {
@@ -504,17 +500,14 @@ tr:hover td { background: var(--card-bg-hover); }
 .tag-priority { background: #FFF1D6; color: #895211; }
 
 .action-group { display: flex; gap: 8px; }
-.btn-text {
-  background: none;
-  border: none;
-  color: var(--navy-dark);
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 4px 10px;
-  font-family: var(--font);
-}
-.btn-text:hover { text-decoration: underline; }
+
+/* Tombol aksi tabel */
+.btn-text { background: none; border: 1px solid var(--navy-dark); color: var(--navy-dark); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.btn-text:hover { background: #EBF8FF; }
+
+/* Tombol Edit (ghost) */
+.btn.edit { color: var(--navy); background: transparent; border: none; padding: 0; font-size: 13px; font-weight: 600; }
+.btn.edit:hover { color: var(--navy-dark); text-decoration: underline; }
 
 /* Pagination */
 .pagination {
@@ -610,6 +603,32 @@ tr:hover td { background: var(--card-bg-hover); }
 
 /* Badge prioritas */
 .tag-priority { background: #fff4d6; color: #8a6d00; border: 1px solid #ffe082; }
+
+/* Brand text di header app-shell */
+.app-brand { display: flex; align-items: center; gap: 14px; }
+.app-brand .brand-text { font-family: var(--font); }
+.app-brand .brand-line1 { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1; }
+.app-brand .brand-navy { color: var(--navy); }
+.app-brand .brand-line2 { font-size: 15px; font-weight: 700; color: #455D6B; line-height: 1.1; letter-spacing: 0.2px; }
+.app-brand .brand-pink { color: #EC268F; }
+.app-brand .brand-blue { color: #00AFEF; }
+.app-brand .brand-sub { font-size: 12px; font-style: italic; color: #1a5276; line-height: 1; margin-top: 2px; }
+
+/* Tombol Desainer/CS - pill */
+.desainer-pill { background: #FCE7F3; color: #EC268F; border-color: #FCE7F3; white-space: nowrap; }
+.desainer-pill:hover { background: #F8C8F7; color: #EC268F; border-color: #F8C8F7; }
+
+/* Jenis cetak dua baris di tabel */
+.jenis-main { font-weight: 700; color: var(--ink); font-size: 15px; line-height: 1; }
+.jenis-sub { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1; margin-top: 2px; }
+
+/* Filter bar di bawah stat cards */
+.filter-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0 24px 0; }
+.filter-row input { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; width: 260px; }
+.filter-row select { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; }
+.filter-row .count-badge { font-size: 14px; color: var(--muted); margin-left: auto; }
+.search-wrap { display: flex; align-items: center; gap: 6px; }
+.search-icon { width: 16px; }
 
 /* Jenis cetak dua baris di tabel */
 .jenis-main { font-weight: 700; color: var(--ink); font-size: 15px; line-height: 1; }

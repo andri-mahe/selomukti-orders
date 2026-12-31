@@ -72,7 +72,8 @@
       <div class="app-brand">
         <img src="/static/img/logo-selomukti.png" alt="Selomukti" style="height:44px;width:auto;object-fit:contain;">
         <div class="brand-text">
-          <div class="brand-name">BUMDes <span class="brand-red">SELO MUKTI</span></div>
+          <div class="brand-line1">BUMDes <span class="brand-navy">SELOKATON</span></div>
+          <div class="brand-line2"><span class="brand-pink">SELO</span> <span class="brand-blue">MUKTI</span></div>
           <div class="brand-sub">Digital Printing &amp; Foto Copy</div>
         </div>
       </div>
@@ -81,7 +82,7 @@
           <span class="avatar" id="appAvatar">👤</span>
           <span id="appRoleText">–</span>
         </div>
-        <button id="btnDesainer" class="btn small pink">Desainer/CS</button>
+        <button id="btnDesainer" class="desainer-pill">Desainer/CS</button>
         <button id="btnLogout" class="btn small">Keluar</button>
       </div>
     </div>
@@ -90,27 +91,32 @@
   <!-- Sidebar -->
   <nav class="app-nav">
     <div class="nav-group">
-      <span class="nav-label">Ruang Kerja</span>
+      <span class="nav-label">RUANG KERJA</span>
       <div class="nav-item active" data-sec="secDashboard">
-        <span class="icon">📋</span>Daftar pesanan
+        <span class="icon nav-icon-list">☰</span>Daftar pesanan
       </div>
       <div class="nav-item" data-sec="secAntrean">
-        <span class="icon">⚙️</span>Antrean produksi
+        <span class="icon nav-icon-queue">📋</span>Antrean produksi
       </div>
     </div>
     <div class="nav-group" style="margin-top: 8px;">
-      <span class="nav-label">Akun</span>
+      <span class="nav-label">AKUN</span>
       <div class="nav-item" data-sec="secAkun">
-        <span class="icon">👤</span>Detail akun
+        <span class="icon nav-icon-akun">👤</span>Detail akun
       </div>
       <div class="nav-item" data-sec="secPrioritas">
-        <span class="icon">🚩</span>Prioritas
+        <span class="icon nav-icon-prioritas">🚩</span>Prioritas
       </div>
     </div>
+    <div class="nav-divider"></div>
     <div class="nav-group nav-logout">
       <div class="nav-item" id="navKeluar">
-        <span class="icon">🚪</span>Keluar
+        <span class="icon nav-icon-keluar">↗</span>Keluar
       </div>
+    </div>
+    <div class="nav-footer">
+      <div class="nav-footer-name">SELOMUKTI</div>
+      <div class="nav-footer-sub">Digital Printing</div>
     </div>
   </nav>
 
@@ -125,40 +131,41 @@
         <div class="page-sub">Catat pesanan, periksa jadwal pengambilan, dan pantau prosesnya.</div>
       </div>
 
-      <div class="toolbar">
-        <button class="btn primary" id="btnTambahPesanan">
-          <span>✦</span> Tambah pesanan
-        </button>
+      <div class="page-actions">
+        <button class="btn primary" id="btnTambahPesanan"><span>+</span> Tambah pesanan</button>
       </div>
 
       <!-- Stat cards -->
       <div class="stat-row">
         <div class="stat-card">
-          <div class="icon icon-01">📦</div>
+          <div class="stat-icon stat-icon-01">📄</div>
           <div>
             <div class="value" id="stat01">–</div>
-            <div class="label">Belum diproses</div>
+            <div class="label">belum diproses</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="icon icon-02">🔧</div>
+          <div class="stat-icon stat-icon-02">🖨️</div>
           <div>
             <div class="value" id="stat02">–</div>
-            <div class="label">Sedang dikerjakan</div>
+            <div class="label">sedang dikerjakan</div>
           </div>
         </div>
         <div class="stat-card">
-          <div class="icon icon-03">✅</div>
+          <div class="stat-icon stat-icon-03">✓</div>
           <div>
             <div class="value" id="stat03">–</div>
-            <div class="label">Telah selesai</div>
+            <div class="label">telah selesai</div>
           </div>
         </div>
       </div>
 
       <!-- Search & filter -->
       <div class="filter-row">
-        <input type="text" id="inpCari" placeholder="Cari nomor pesanan atau nama pelanggan">
+        <span class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="inpCari" placeholder="Cari nomor pesanan atau nama pelanggan">
+        </span>
         <select id="inpStatus" class="select-sm">
           <option value="">Semua status</option>
           <option value="01">Belum diproses</option>
