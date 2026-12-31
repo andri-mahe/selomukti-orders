@@ -236,21 +236,18 @@ async function loadPesanan(tableId, statusFilter) {
     const t = el(tableId);
     t.innerHTML = "";
     if (!rows.length) {
-      t.innerHTML = `<tr><td colspan="9" class="empty">Belum ada pesanan</td></tr>`;
+      t.innerHTML = `<tr><td colspan="5" class="empty">Belum ada pesanan</td></tr>`;
       el("tblPesananInfo") && (el("tblPesananInfo").textContent = "Menampilkan 0 dari 0 pesanan");
+      el("tblPesananInfo2") && (el("tblPesananInfo2").textContent = "Menampilkan 0 dari 0 pesanan");
       return;
     }
     const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
     rows.forEach(r => {
       t.innerHTML += `<tr>
-        <td class="td-id">${esc(r.nomor_pesanan)}<br><small class="td-customer">${esc(r.nama_pelanggan)}</small></td>
-        <td class="td-service">${esc(r.jenis_layanan || "-")}</td>
-        <td class="td-amount">${esc(r.ukuran || "-")}</td>
-        <td>${r.jumlah || 0}</td>
-        <td class="td-amount">Rp ${Number(r.harga_total || 0).toLocaleString("id-ID")}</td>
-        <td><span class="tag tag-priority">${esc(r.prioritas || "normal")}</span></td>
+        <td class="td-id"><strong>${esc(r.nomor_pesanan)}</strong><br><small class="td-customer">${esc(r.nama_pelanggan)}</small></td>
+        <td class="td-pengambilan">${r.deadline ? esc(r.deadline) : "-"}</td>
+        <td class="td-jenis">${esc(r.jenis_layanan || "-")} · ${esc(r.ukuran || "-")}</td>
         <td><span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span></td>
-        <td class="td-date">${r.deadline ? esc(r.deadline) : "-"}</td>
         <td class="action-group">
           <button class="btn-text" onclick="editPesanan('${r.id}')">Detail</button>
           <button class="btn small primary" onclick="editPesanan('${r.id}')">Edit</button>
@@ -258,7 +255,10 @@ async function loadPesanan(tableId, statusFilter) {
       </tr>`;
     });
     const info = el("tblPesananInfo");
-    if (info) info.textContent = `Menampilkan 1–${rows.length} dari ${rows.length} pesanan`;
+    const info2 = el("tblPesananInfo2");
+    const msg = `Menampilkan 1–${rows.length} dari ${rows.length} pesanan`;
+    if (info) info.textContent = msg;
+    if (info2) info2.textContent = msg;
   } catch (e) { console.error(e); }
 }
 
@@ -366,6 +366,45 @@ $$(".nav-item[data-sec]").forEach(n => {
     else navTo(sec);
   };
 });
+
+/* ---------- Cari & filter status ---------- */
+const inpCari = el("inpCari");
+const inpStatus = el("inpStatus");
+if (inpCari) {
+  inpCari.addEventListener("input", () => {
+    const q = inpCari.value.toLowerCase();
+    const rows = $$("#tblPesananRows tr");
+    let shown = 0;
+    rows.forEach(tr => {
+      const text = tr.textContent.toLowerCase();
+      const match = !q || text.includes(q);
+      tr.style.display = match ? "" : "none";
+      if (match) shown++;
+    });
+    el("tblPesananInfo") && (el("tblPesananInfo").textContent = `Menampilkan ${shown} pesanan`);
+    el("tblPesananInfo2") && (el("tblPesananInfo2").textContent = `Menampilkan ${shown} pesanan`);
+  });
+}
+if (inpStatus) {
+  inpStatus.addEventListener("change", () => {
+    const s = inpStatus.value;
+    const rows = $$("#tblPesananRows tr");
+    let shown = 0;
+    rows.forEach(tr => {
+      const active = !s || tr.querySelector(".tag")?.textContent.includes(s === "01" ? "Belum" : s === "02" ? "Sedang" : "Telah");
+      tr.style.display = active ? "" : "none";
+      if (active) shown++;
+    });
+    el("tblPesananInfo") && (el("tblPesananInfo").textContent = `Menampilkan ${shown} pesanan`);
+    el("tblPesananInfo2") && (el("tblPesananInfo2").textContent = `Menampilkan ${shown} pesanan`);
+  });
+}
+
+/* ---------- Tombol Desainer/CS ---------- */
+const btnDesainer = el("btnDesainer");
+if (btnDesainer) {
+  btnDesainer.onclick = () => alert("Halaman Desainer/CS akan tersedia di versi berikutnya.");
+}
 
 /* ---------- Init ---------- */
 (function init() {

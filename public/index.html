@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Selomukti Digital Printing — Pesanan &amp; Produksi</title>
+  <title>BUMDes Selokaton Selo Mukti — Pesanan &amp; Produksi</title>
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
@@ -58,7 +58,7 @@
         </div>
         <button type="submit" class="btn-primary">Masuk</button>
       </form>
-      <div class="login-footer">Hak cipta &copy; Selomukti Digital Printing</div>
+      <div class="login-footer">Hak cipta &copy; BUMDes Selokaton Selo Mukti</div>
     </div>
   </div>
 </section>
@@ -77,6 +77,7 @@
           <span class="avatar" id="appAvatar">👤</span>
           <span id="appRoleText">–</span>
         </div>
+        <button id="btnDesainer" class="btn small pink">Desainer/CS</button>
         <button id="btnLogout" class="btn small">Keluar</button>
       </div>
     </div>
@@ -124,7 +125,16 @@
         <button class="btn primary" id="btnTambahPesanan">
           <span>✦</span> Tambah pesanan
         </button>
-        <button class="btn" onclick="loadPesanan('tblPesananRows')">Segarkan</button>
+        <div class="toolbar-right">
+          <input type="text" id="inpCari" placeholder="Cari nomor pesanan atau nama pelanggan">
+          <select id="inpStatus" class="select-sm">
+            <option value="">Semua status</option>
+            <option value="01">Belum diproses</option>
+            <option value="02">Sedang dikerjakan</option>
+            <option value="03">Telah selesai</option>
+          </select>
+          <span class="count-badge" id="tblPesananInfo">Menampilkan –</span>
+        </div>
       </div>
 
       <!-- Stat cards -->
@@ -157,14 +167,10 @@
         <table>
           <thead>
             <tr>
-              <th>Nomor Pesanan</th>
-              <th>Pelanggan</th>
-              <th>Layanan</th>
-              <th>Jumlah</th>
-              <th>Total</th>
-              <th>Prioritas</th>
-              <th>Status</th>
-              <th>Deadline</th>
+              <th>Pesanan</th>
+              <th>Pengambilan</th>
+              <th>Jenis cetak</th>
+              <th>Status produksi</th>
               <th>Aksi</th>
             </tr>
           </thead>
@@ -172,7 +178,7 @@
         </table>
       </div>
       <div class="pagination">
-        <span id="tblPesananInfo">Menampilkan –</span>
+        <span id="tblPesananInfo2">Menampilkan –</span>
         <span>Termasuk pesanan yang telah selesai</span>
       </div>
     </section>
