@@ -257,15 +257,12 @@ async function loadPesanan(tableId, statusFilter) {
       const pengambilanCell = jam
         ? `<span class="td-pengambilan"><span class="peng-date">${tgl}</span><span class="peng-time">${jam.replace(":", ".")}</span></span>`
         : (tgl);
-      const prioritasBadge = r.prioritas === "tinggi"
-        ? `<span class="tag tag-priority" style="font-size:11px;padding:2px 6px;margin-left:6px;">Prioritas</span>`
-        : "";
+      const prioBadge = r.prioritas === "tinggi" ? `<span class="tag tag-priority" style="font-size:11px;padding:2px 6px;margin-left:0;">Prioritas</span>` : "";
       t.innerHTML += `<tr>
-        <td class="td-id"><strong>${esc(r.nomor_pesanan)}</strong>${prioritasBadge}<br><small class="td-customer">${esc(r.nama_pelanggan)}</small></td>
+        <td class="td-id"><div class="td-id-row"><strong>${esc(r.nomor_pesanan)}</strong>${prioBadge}</div><small class="td-customer td-id-sub">${esc(r.nama_pelanggan)}</small></td>
         <td>${pengambilanCell}</td>
         <td class="td-jenis"><div class="jenis-main">${jenisMain}</div><div class="jenis-sub">${jenisSub}</div></td>
-        <td><span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span></td>
-        <td class="action-group">
+        <td><span c
           <button class="btn-text" onclick="editPesanan('${r.id}')">Detail</button>
           <button class="btn edit" onclick="editPesanan('${r.id}')">Edit</button>
         </td>

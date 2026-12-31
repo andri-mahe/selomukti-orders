@@ -505,10 +505,20 @@ th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 14px
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: var(--card-bg-hover); }
 .td-id { font-size: 18px; font-weight: 700; color: var(--ink); white-space: nowrap; }
-.td-id strong { font-size: 18px; font-weight: 700; }
-.td-id .td-customer { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--muted); }
 /* Sel td-id pakai flex column biar tinggi konsisten dgn sel lain */
-.td-id { display: table-cell; }
+/* Kolom Pesanan: tinggi sel konsisten — flex column, badge inline */
+.td-id { display: block; }
+.td-id-row { display: flex; align-items: center; gap: 6px; }
+.td-id-sub { display: block; margin-top: 2px; }
+
+
+/* Badge Prioritas inline di samping nomor, tanpa naik baris */
+.td-id .tag-priority { vertical-align: middle; }
+/* Semua sel tabel tinggi minimal sama (72px) */
+table td { min-height: 40px; }
+/* Kolom Aksi: tinggi tombol disesuaikan sel */
+.action-group { min-height: 28px; }
+
 .td-customer { font-size: 16px; font-weight: 400; color: var(--muted); }
 .td-date { font-size: 17px; font-weight: 400; color: var(--ink); }
 .td-amount { font-size: 15px; font-weight: 400; color: var(--muted); }
