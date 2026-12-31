@@ -264,10 +264,10 @@ async function loadPesanan(tableId, statusFilter) {
         <td>${pengambilanCell}</td>
         <td class="td-jenis"><div class="jenis-main">${jenisMain}</div><div class="jenis-sub">${jenisSub}</div></td>
         <td>${statusTag}</td>
-        <td class="action-group">
+        <td><div class="action-group">
           <button class="btn-text" onclick="editPesanan('${r.id}')">Detail</button>
           <button class="btn edit" onclick="editPesanan('${r.id}')">Edit</button>
-        </td>
+        </div></td>
       </tr>`;
     });
     const info = el("tblPesananInfo");
