@@ -351,15 +351,7 @@ a { color: var(--navy); text-decoration: none; }
   color: var(--tag-text);
   font-family: var(--font);
 }
-.avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 21px;
-  background: #E6F7FE;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-}
+
 
 /* Sidebar */
 .app-nav {
