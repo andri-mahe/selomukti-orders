@@ -541,8 +541,8 @@ table td { min-height: 40px; }
 .action-group { display: flex; gap: 8px; align-items: center; }
 
 /* Tombol aksi tabel */
-.btn-text { background: none; border: none; color: #00AFEF; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; }
-.btn-text:hover { color: #00789C; text-decoration: underline; }
+.btn-text { background: none; border: 1px solid var(--navy-dark); color: var(--navy-dark); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.btn-text:hover { background: #EBF8FF; }
 
 /* Tombol Edit (ghost) */
 .btn.edit { color: var(--navy); background: transparent; border: none; padding: 0; font-size: 13px; font-weight: 600; }
