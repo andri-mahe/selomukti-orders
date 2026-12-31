@@ -8,13 +8,15 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 async function api(path, opts = {}) {
   const headers = { "Content-Type": "application/json", ...opts.headers };
-  if (user) headers["Authorization"] = "Bearer " + user.id;
+  if (user && user.token) headers["Authorization"] = "Bearer " + user.token;
+  else if (user) headers["Authorization"] = "Bearer " + user.id;
   const res = await fetch(API + path, { ...opts, headers });
   let text = "";
   try { text = await res.text(); } catch (e) {}
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
   if (!res.ok) {
+    if (res.status === 401) { logout(); throw new Error("Sesi habis, login ulang"); }
     const msg = (data && data.error) ||
       (typeof text === "string" && text.slice(0, 200)) ||
       "Gagal " + res.status;
@@ -55,7 +57,14 @@ function navTo(sectionId) {
 }
 
 /* Toggle login vs app */
+function restoreUser() {
+  try {
+    const u = localStorage.getItem("selomukti_user");
+    if (u && !user) user = JSON.parse(u);
+  } catch (e) {}
+}
 function showApp() {
+  restoreUser();
   el("secLogin").classList.add("hidden");
   el("secLogin").classList.remove("active");
   el("secApp").classList.remove("hidden");
@@ -83,6 +92,7 @@ el("loginForm").onsubmit = async (ev) => {
       })
     });
     user = d.user;
+    if (d.token) { user.token = d.token; localStorage.setItem("selomukti_token", d.token); }
     localStorage.setItem("selomukti_user", JSON.stringify(user));
     showApp();
     navTo("secDashboard");
@@ -99,6 +109,7 @@ el("navKeluar").onclick = logout;
 function logout() {
   user = null;
   localStorage.removeItem("selomukti_user");
+  localStorage.removeItem("selomukti_token");
   location.hash = "#login";
   showLogin();
   navTo("secLogin");
@@ -360,6 +371,7 @@ async function editPesanan(id) {
     el("ePrioritas").value = r.prioritas || "normal";
     el("eStatus").value = r.status_alur || "01";
     el("eDeadline").value = r.deadline || "";
+    if (user && user.role !== "produksi") el("eStatus").disabled = true;
     el("eCatatan").value = r.catatan || "";
     el("editModal").classList.remove("hidden");
   } catch (e) { alert("Gagal muat pesanan: " + e.message); }
@@ -382,7 +394,7 @@ el("formEdit").onsubmit = async (ev) => {
         jumlah: el("eJumlah").value,
         harga_total: el("eHarga").value,
         prioritas: el("ePrioritas").value,
-        status_alur: el("eStatus").value,
+        ...(user && user.role === "produksi" ? { status_alur: el("eStatus").value } : {}),
         deadline: el("eDeadline").value || null,
         catatan: el("eCatatan").value || null
       })
@@ -413,7 +425,7 @@ async function loadProduksi() {
         <td class="td-amount">Rp ${Number(r.harga_total || 0).toLocaleString("id-ID")}</td>
         <td><span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span></td>
         <td>
-          <select class="prio-sel" data-id="${r.pesanan_id}" onchange="setStep(this)">
+          <select class="prio-sel" data-id="${r.pesanan_id}" onchange="setStep(this)" ${user && user.role !== "produksi" ? "disabled" : ""}>
             <option value="01" ${r.current_step==="01"?"selected":""}>01 Belum diproses</option>
             <option value="02" ${r.current_step==="02"?"selected":""}>02 Sedang dikerjakan</option>
             <option value="03" ${r.current_step==="03"?"selected":""}>03 Telah selesai</option>
@@ -429,6 +441,7 @@ async function loadProduksi() {
 }
 
 async function setStep(sel) {
+  if (user && user.role !== "produksi") { alert("Hanya produksi yang dapat mengubah langkah produksi"); return; }
   const pid = sel.dataset.id;
   try {
     await api("/pesanan/" + pid, { method: "PATCH", body: JSON.stringify({ status_alur: sel.value }) });

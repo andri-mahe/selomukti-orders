@@ -7,6 +7,9 @@ Env wajib di Vercel (Settings > Environment Variables):
 """
 
 import hashlib
+import hmac
+import base64
+import time
 import json
 import os
 import re
@@ -77,6 +80,37 @@ def _json(obj, status=200):
     body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
     return status, "application/json; charset=utf-8", body
 
+
+
+# ---------------- session token (HMAC-signed, pakai SUPABASE_SERVICE_ROLE_KEY sebagai secret) ----------------
+def _secret():
+    return (SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY or "").encode()
+
+def _b64e(b): return base64.urlsafe_b64encode(b).decode().rstrip("=")
+def _b64d(s):
+    return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+
+def make_token(user, ttl=8*3600):
+    payload = {"u": user.get("id",""), "r": user.get("role",""), "exp": int(time.time()) + ttl}
+    raw = json.dumps(payload, separators=(",",":")).encode()
+    b64 = _b64e(raw)
+    return b64 + "." + hmac.new(_secret(), b64.encode(), hashlib.sha256).hexdigest()
+
+def verify_token(token):
+    if not token or "." not in token:
+        return None
+    b, sig = token.split(".", 1)
+    expect = hmac.new(_secret(), b.encode(), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(sig, expect):
+        return None
+    try:
+        p = json.loads(_b64d(b))
+    except Exception:
+        return None
+    if int(p.get("exp", 0)) < int(time.time()):
+        return None
+    return {"id": p.get("u",""), "role": p.get("r","")}
+
 def _error(msg, status=400):
     return _json({"error": msg}, status)
 
@@ -126,9 +160,11 @@ def auth_login(data):
     if not ok:
         return _error("username atau kata sandi salah", 401)
 
+    tok = make_token(row)
     return _json({
         "ok": True,
         "user": {"id": row["id"], "username": row["username"], "role": row["role"]},
+        "token": tok,
     })
 
 # ---------------- pelanggan ----------------
@@ -215,8 +251,12 @@ def post_pesanan(data):
     return _json({"ok": True, "id": pesanan_id, "nomor_pesanan": nomor,
                   "status_alur": status_alur}, 201)
 
-def patch_pesanan(pesanan_id, data):
+def patch_pesanan(pesanan_id, data, user=None):
+    if not user:
+        return _error("login diperlukan", 401)
     sets = {}
+    if "status_alur" in data and user.get("role") != "produksi":
+        return _error("hanya produksi yang dapat mengubah status alur", 403)
     for field in ("jenis_layanan", "ukuran", "prioritas", "status_alur", "deadline"):
         if field in data:
             sets[field] = data[field]
@@ -264,7 +304,9 @@ def list_produksi(qs):
         return _error(res["error"], res.get("status", 500))
     return _json(res)
 
-def patch_produksi(pesanan_id, data):
+def patch_produksi(pesanan_id, data, user=None):
+    if not user or user.get("role") != "produksi":
+        return _error("hanya produksi yang dapat mengubah langkah produksi", 403)
     sets = {}
     if "current_step" in data:
         sets["current_step"] = data["current_step"]
@@ -346,17 +388,26 @@ def dashboard_stats():
 
 # ---------------- routing ----------------
 
-def handle(method, path, query_string="", body=None):
+def handle(method, path, query_string="", body=None, headers=None):
     """Wrapper aman: tangkap exception tak terduga -> JSON 500 (bukan FUNCTION_INVOCATION_FAILED)."""
     try:
-        return _handle_impl(method, path, query_string, body)
+        return _handle_impl(method, path, query_string, body, headers)
     except Exception as e:
         import traceback
         traceback.print_exc()
         return _error(f"{type(e).__name__}: {e}", 500)
 
-def _handle_impl(method, path, query_string="", body=None):
+def _current_user(headers):
+    if not headers:
+        return None
+    auth = headers.get("Authorization") or headers.get("authorization") or ""
+    if not auth.lower().startswith("bearer "):
+        return None
+    return verify_token(auth[7:])
+
+def _handle_impl(method, path, query_string="", body=None, headers=None):
     qs = parse_qs(query_string or "")
+    user = _current_user(headers)
     parsed_path = urlparse(path).path
     if len(parsed_path) > 1 and parsed_path.endswith("/"):
         parsed_path = parsed_path.rstrip("/")
@@ -387,7 +438,7 @@ def _handle_impl(method, path, query_string="", body=None):
     m = re.match(r"^/api/pesanan/([^/]+)$", parsed_path)
     if m:
         if method == "PATCH":
-            return patch_pesanan(m.group(1), _body(qs, body))
+            return patch_pesanan(m.group(1), _body(qs, body), user)
         if method == "GET":
             return get_pesanan(m.group(1))
 
@@ -396,7 +447,7 @@ def _handle_impl(method, path, query_string="", body=None):
         return list_produksi(qs)
     m = re.match(r"^/api/produksi/([^/]+)$", parsed_path)
     if m and method == "PATCH":
-        return patch_produksi(m.group(1), _body(qs, body))
+        return patch_produksi(m.group(1), _body(qs, body), user)
     if parsed_path == "/api/produksi/step" and method == "POST":
         return post_produksi_step(_body(qs, body))
 
@@ -420,7 +471,8 @@ def application(environ, start_response):
     if body:
         body = body.decode("utf-8")
 
-    status, ct, data = handle(method, path, query_string, body)
+    auth = environ.get("HTTP_AUTHORIZATION", "")
+    status, ct, data = handle(method, path, query_string, body, {"Authorization": auth} if auth else None)
     start_response(f"{status} OK", [
         ("Content-Type", ct),
         ("Content-Length", str(len(data))),
@@ -436,7 +488,12 @@ def handler(event, context):
     query_string_params = event.get("queryStringParameters", {}) or {}
     qs = urlencode(query_string_params)
     body = event.get("body") or None
-    status, ct, data = handle(method, path, qs, body)
+    headers = {}
+    eh = event.get("headers") or {}
+    auth = eh.get("Authorization") or eh.get("authorization")
+    if auth:
+        headers["Authorization"] = auth
+    status, ct, data = handle(method, path, qs, body, headers)
     return {
         "statusCode": status,
         "headers": {"Content-Type": ct, "Access-Control-Allow-Origin": "*"},
