@@ -265,7 +265,7 @@ async function loadPesanan(tableId, statusFilter) {
     const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
     rows.forEach(r => {
       const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
-      const jam = jamDefault[r.nomor_pesanan] || "";
+      const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
       const jenisMain = esc(r.jenis_layanan || "-");
       const jenisSub = esc(r.ukuran || "-");
       const pengambilanCell = jam

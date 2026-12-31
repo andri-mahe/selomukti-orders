@@ -184,13 +184,16 @@ def post_pesanan(data):
     res = _sb_request("POST", "md_pesanan", data={
         "nomor_pesanan": nomor,
         "nama_pelanggan": nama_pelanggan,
+        "kontak": data.get("kontak") or None,
         "jenis_layanan": data.get("jenis_layanan") or "",
         "ukuran": data.get("ukuran") or "",
         "jumlah": int(data.get("jumlah") or 0),
         "harga_total": float(data.get("harga_total") or 0),
+        "catatan": data.get("catatan") or None,
         "prioritas": data.get("prioritas") or "normal",
         "status_alur": status_alur,
         "deadline": data.get("deadline") or None,
+        "jam_pengambilan": data.get("jam_pengambilan") or None,
     }, prefer="return=representation")
 
     if isinstance(res, dict) and "error" in res:

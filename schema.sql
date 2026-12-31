@@ -26,14 +26,17 @@ CREATE TABLE IF NOT EXISTS md_pesanan (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   nomor_pesanan TEXT UNIQUE NOT NULL,
   nama_pelanggan TEXT NOT NULL,
+  kontak TEXT,
   jenis_layanan TEXT,
   ukuran TEXT,
   jumlah INTEGER DEFAULT 0,
   harga_total REAL DEFAULT 0,
+  catatan TEXT,
   prioritas TEXT DEFAULT 'normal',
   status_alur TEXT DEFAULT '01',
   created_at TIMESTAMPTZ DEFAULT now(),
-  deadline DATE
+  deadline DATE,
+  jam_pengambilan TEXT
 );
 
 -- Tabel produksi (pencatatan langkah produksi per pesanan)
