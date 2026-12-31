@@ -48,6 +48,9 @@ function navTo(sectionId) {
   // update header user
   if (user) {
     el("appAvatar").textContent = user.username.charAt(0).toUpperCase();
+    const roleMap = { admin: "admin", desainer: "Desainer/CS", produksi: "Produksi" };
+    const pill = el("appRolePill");
+    if (pill) pill.textContent = roleMap[user.role] || user.role;
   }
 }
 
