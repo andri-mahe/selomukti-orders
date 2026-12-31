@@ -41,7 +41,8 @@ def _sb_request(method, path, data=None, params=None, prefer=None):
 
     url = f"{REST}/{path.lstrip('/')}"
     if params:
-        url += "?" + urlencode(params)
+        sep = "&" if "?" in url else "?"
+        url += sep + urlencode(params)
 
     body = None
     if data is not None:
@@ -59,6 +60,8 @@ def _sb_request(method, path, data=None, params=None, prefer=None):
         try:
             err = json.loads(txt)
             err["status"] = e.code
+            if "error" not in err:
+                err["error"] = err.get("message") or err.get("code") or txt
             return err
         except Exception:
             return {"error": txt, "status": e.code}
@@ -344,6 +347,15 @@ def dashboard_stats():
 # ---------------- routing ----------------
 
 def handle(method, path, query_string="", body=None):
+    """Wrapper aman: tangkap exception tak terduga -> JSON 500 (bukan FUNCTION_INVOCATION_FAILED)."""
+    try:
+        return _handle_impl(method, path, query_string, body)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return _error(f"{type(e).__name__}: {e}", 500)
+
+def _handle_impl(method, path, query_string="", body=None):
     qs = parse_qs(query_string or "")
     parsed_path = urlparse(path).path
     if len(parsed_path) > 1 and parsed_path.endswith("/"):
