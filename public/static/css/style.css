@@ -401,6 +401,8 @@ a { color: var(--navy); text-decoration: none; }
 }
 .section { display: none; }
 .section.active { display: block; }
+/* Shell app (dashboard) harus grid, bukan block */
+.section.active.app-shell { display: grid; }
 
 /* Page header */
 .page-header { margin-bottom: 24px; }
