@@ -396,8 +396,6 @@ function renderDetail(r) {
   el("dCust").textContent = r.nama_pelanggan || "-";
   el("dKontak").textContent = r.kontak || "-";
   el("dWaktuPesan").textContent = r.created_at ? fmtDT.format(new Date(r.created_at)) : "-";
-  el("dTanggal").textContent = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
-  el("dJam").textContent = jamTxt;
   const jamPeng = el("dJamPengambilan");
   if (jamPeng) jamPeng.textContent = (r.deadline ? fmtDate.format(new Date(r.deadline)) : "-") + " " + jamTxt;
   el("dJenis").textContent = r.jenis_layanan || "-";
