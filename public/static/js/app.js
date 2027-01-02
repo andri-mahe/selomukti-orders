@@ -135,14 +135,17 @@ async function renderDashboard() {
     el("stat02").textContent = "–";
     el("stat03").textContent = "–";
   }
+  const navPrioritas = document.querySelector('.nav-item[data-sec="secPrioritas"]');
   if (isProduksi) {
     el("inpStatus") && (el("inpStatus").style.display = "none");
     el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "none");
+    if (navPrioritas) navPrioritas.style.display = "none";
     await renderAntreanAktif();
     return;
   }
   el("inpStatus") && (el("inpStatus").style.display = "");
   el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "");
+  if (navPrioritas) navPrioritas.style.display = "";
   await loadPesanan("tblPesananRows");
 }
 
