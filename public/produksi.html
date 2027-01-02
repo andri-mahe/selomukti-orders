@@ -45,6 +45,9 @@
     </div>
     <div class="nav-group" style="margin-top: 8px;">
       <span class="nav-label">AKUN</span>
+      <div class="nav-item" data-sec="secRiwayat">
+        <span class="icon nav-icon-riwayat">🗂️</span>Riwayat pekerjaan
+      </div>
       <div class="nav-item" data-sec="secAkun">
         <span class="icon nav-icon-akun">👤</span>Detail akun
       </div>
@@ -115,6 +118,34 @@
       <div class="pagination">
         <span id="tblPesananInfo2">Menampilkan –</span>
         <span>Pesanan yang telah selesai tidak ditampilkan di antrean aktif.</span>
+      </div>
+    </section>
+
+    <!-- ===== Riwayat Pekerjaan (selesai) ===== -->
+    <section id="secRiwayat" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Produksi</div>
+        <div class="page-title">Riwayat Pekerjaan</div>
+        <div class="page-sub">Daftar pesanan yang statusnya telah selesai.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pekerjaan</th>
+              <th>Pelanggan</th>
+              <th>Jenis cetak</th>
+              <th>Waktu pengambilan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblRiwayatRows"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="tblRiwayatInfo">Menampilkan –</span>
+        <span>Pesanan yang masih aktif tidak ditampilkan di riwayat.</span>
       </div>
     </section>
 

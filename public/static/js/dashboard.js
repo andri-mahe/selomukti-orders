@@ -7,10 +7,75 @@ $$(".nav-item[data-sec]").forEach(n => {
   n.onclick = () => {
     const sec = n.dataset.sec;
     if (sec === "secDashboard") renderDashboard();
+    else if (sec === "secAntrean") renderAntrean();
     else if (sec === "secAkun") renderAkun();
     else if (sec === "secPrioritas") renderPrioritas();
   };
 });
+
+/* ---------- Antrean Produksi (read-only) ---------- */
+async function renderAntrean() {
+  $$(".app-main .section").forEach(s => s.classList.remove("active"));
+  el("secAntrean").classList.add("active");
+  $$(".nav-item").forEach(n => n.classList.remove("active"));
+  const navAntrean = document.querySelector('.nav-item[data-sec="secAntrean"]');
+  if (navAntrean) navAntrean.classList.add("active");
+
+  try {
+    const s = await api("/dashboard/stats");
+    el("stat01").textContent = s.by_status.find(r => r.status_alur === "01")?.n || 0;
+    el("stat02").textContent = s.by_status.find(r => r.status_alur === "02")?.n || 0;
+    el("stat03").textContent = s.by_status.find(r => r.status_alur === "03")?.n || 0;
+  } catch (e) {
+    el("stat01").textContent = "–";
+    el("stat02").textContent = "–";
+    el("stat03").textContent = "–";
+  }
+  await loadAntreanAktif();
+}
+
+async function loadAntreanAktif() {
+  try {
+    const rows = await api("/pesanan");
+    const active = rows.filter(r => r.status_alur !== "03");
+    const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
+    active.sort((a, b) => {
+      const da = a.deadline || ""; const db = b.deadline || "";
+      if (da !== db) return da < db ? -1 : 1;
+      const ja = a.jam_pengambilan || jamDefault[a.nomor_pesanan] || "";
+      const jb = b.jam_pengambilan || jamDefault[b.nomor_pesanan] || "";
+      return ja < jb ? -1 : ja > jb ? 1 : 0;
+    });
+    const t = el("tblAntreanRows");
+    t.innerHTML = "";
+    if (!active.length) {
+      t.innerHTML = `<tr><td colspan="5" class="empty">Belum ada pekerjaan aktif</td></tr>`;
+      el("tblAntreanInfo").textContent = "Pesanan selesai tidak ditampilkan di antrean aktif.";
+      return;
+    }
+    const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
+    active.forEach(r => {
+      const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
+      const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
+      const jenisMain = esc(r.jenis_layanan || "-");
+      const jenisSub = esc(r.ukuran || "-");
+      const pengambilanCell = jam
+        ? `<span class="td-pengambilan"><span class="peng-date">${tgl}</span><span class="peng-time">${jam.replace(":", ".")}</span></span>`
+        : (tgl);
+      const prioBadge = r.prioritas === "tinggi" ? `<span class="tag tag-priority" style="font-size:11px;padding:2px 6px;margin-left:0;">Prioritas</span>` : "";
+      const statusTag = `<span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span>`;
+      t.innerHTML += `<tr>
+        <td class="td-id"><div class="td-id-row"><strong>${esc(r.nomor_pesanan)}</strong>${prioBadge}</div><small class="td-customer td-id-sub">${esc(r.nama_pelanggan)}</small></td>
+        <td>${pengambilanCell}</td>
+        <td class="td-jenis"><div class="jenis-main">${jenisMain}</div><div class="jenis-sub">${jenisSub}</div></td>
+        <td>${statusTag}</td>
+        <td><div class="action-group"><button class="btn-text" onclick="detailPesanan('${r.id}')">Detail</button></div></td>
+      </tr>`;
+    });
+    el("tblAntreanInfo").textContent = "Pesanan yang telah selesai tidak ditampilkan di antrean aktif.";
+  } catch (e) { console.error(e); }
+}
 
 /* ---------- Logout ---------- */
 el("navKeluar").onclick = logout;

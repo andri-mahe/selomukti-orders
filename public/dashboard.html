@@ -42,6 +42,9 @@
     <div class="nav-item active" data-sec="secDashboard">
       <span class="icon nav-icon-list">☰</span>Daftar pesanan
     </div>
+    <div class="nav-item" data-sec="secAntrean">
+      <span class="icon nav-icon-queue">📋</span>Antrean produksi
+    </div>
     </div>
     <div class="nav-group" style="margin-top: 8px;">
       <span class="nav-label">AKUN</span>
@@ -137,6 +140,59 @@
       <div class="pagination">
         <span id="tblPesananInfo2">Menampilkan –</span>
         <span>Termasuk pesanan yang telah selesai</span>
+      </div>
+    </section>
+
+    <!-- ===== Antrean Produksi (read-only) ===== -->
+    <section id="secAntrean" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Produksi</div>
+        <div class="page-title">Antrean Produksi</div>
+        <div class="page-sub">Antrian produksi diurutkan menurut waktu pengambilan terlebih dahulu. Kartu statistik menampilkan semua pesanan, tabel hanya yang aktif.</div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-01">📄</div>
+          <div>
+            <div class="value" id="stat01">–</div>
+            <div class="label">belum diproses</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-02">🖨️</div>
+          <div>
+            <div class="value" id="stat02">–</div>
+            <div class="label">sedang dikerjakan</div>
+          </div>
+        </div>
+        <div class="stat-card" id="statCard03" style="display: none;">
+          <div class="stat-icon stat-icon-03">✅</div>
+          <div>
+            <div class="value" id="stat03">–</div>
+            <div class="label">telah selesai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pekerjaan</th>
+              <th>Pengambilan</th>
+              <th>Jenis cetak</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblAntreanRows"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="tblAntreanInfo">Menampilkan –</span>
+        <span>Pesanan yang telah selesai tidak ditampilkan di antrean aktif.</span>
       </div>
     </section>
 

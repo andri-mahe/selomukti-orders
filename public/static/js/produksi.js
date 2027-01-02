@@ -7,6 +7,7 @@ $$(".nav-item[data-sec]").forEach(n => {
   n.onclick = () => {
     const sec = n.dataset.sec;
     if (sec === "secAntrean") renderAntrean();
+    else if (sec === "secRiwayat") renderRiwayat();
     else if (sec === "secAkun") renderAkun();
   };
 });
@@ -86,6 +87,48 @@ async function loadAntreanAktif() {
     });
     const info2 = el("tblPesananInfo2");
     if (info2) info2.textContent = "Pesanan yang telah selesai tidak ditampilkan di antrean aktif.";
+  } catch (e) { console.error(e); }
+}
+
+/* ---------- Riwayat Pekerjaan (selesai) ---------- */
+async function renderRiwayat() {
+  $$(".app-main .section").forEach(s => s.classList.remove("active"));
+  el("secRiwayat").classList.add("active");
+  $$(".nav-item").forEach(n => n.classList.remove("active"));
+  const navRiwayat = document.querySelector('.nav-item[data-sec="secRiwayat"]');
+  if (navRiwayat) navRiwayat.classList.add("active");
+
+  try {
+    const rows = await api("/pesanan");
+    const selesai = rows.filter(r => r.status_alur === "03");
+    const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
+    const t = el("tblRiwayatRows");
+    t.innerHTML = "";
+    if (!selesai.length) {
+      t.innerHTML = `<tr><td colspan="5" class="empty">Belum ada pekerjaan selesai</td></tr>`;
+      el("tblRiwayatInfo").textContent = "Pesanan yang masih aktif tidak ditampilkan di riwayat.";
+      return;
+    }
+    const stepLabel = { "03": "Telah selesai" };
+    selesai.forEach(r => {
+      const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
+      const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
+      const jenisMain = esc(r.jenis_layanan || "-");
+      const jenisSub = esc(r.ukuran || "-");
+      const waktuCell = jam
+        ? `<span class="td-pengambilan"><span class="peng-date">${tgl}</span><span class="peng-time">${jam.replace(":", ".")}</span></span>`
+        : (tgl);
+      const prioBadge = r.prioritas === "tinggi" ? `<span class="tag tag-priority" style="font-size:11px;padding:2px 6px;margin-left:0;">Prioritas</span>` : "";
+      t.innerHTML += `<tr>
+        <td class="td-id"><div class="td-id-row"><strong>${esc(r.nomor_pesanan)}</strong>${prioBadge}</div><small class="td-customer td-id-sub">${esc(r.nama_pelanggan)}</small></td>
+        <td>${waktuCell}</td>
+        <td class="td-jenis"><div class="jenis-main">${jenisMain}</div><div class="jenis-sub">${jenisSub}</div></td>
+        <td>${waktuCell ? "" : "-"}</td>
+        <td><div class="action-group"><button class="btn-text" onclick="detailPesanan('${r.id}')">Detail</button></div></td>
+      </tr>`;
+    });
+    el("tblRiwayatInfo").textContent = "Pesanan yang masih aktif tidak ditampilkan di riwayat.";
   } catch (e) { console.error(e); }
 }
 
