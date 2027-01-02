@@ -118,7 +118,7 @@ function logout() {
 /* ---------- Dashboard (Daftar Pesanan) ---------- */
 async function renderDashboard() {
   navTo("secDashboard");
-  const ph = el("page-title"); const ps = el("page-sub");
+  const ph = document.querySelector(".page-title"); const ps = document.querySelector(".page-sub");
   if (! (user && user.role === "produksi")) {
     if (ph) ph.textContent = "Daftar pesanan";
     if (ps) ps.textContent = "Catat pesanan, periksa jadwal pengambilan, dan pantau prosesnya.";
@@ -155,7 +155,7 @@ async function renderAntrean() {
 
 /* ---------- Antrean Aktif (Dashboard Produksi) ---------- */
 async function renderAntreanAktif() {
-  const ph = el("page-title"); const ps = el("page-sub");
+  const ph = document.querySelector(".page-title"); const ps = document.querySelector(".page-sub");
   if (ph) ph.textContent = "Pekerjaan Aktif";
   if (ps) ps.textContent = "Antrian produksi diurutkan menurut waktu pengambilan terlebih dahulu. Pesanan selesai tidak ditampilkan.";
   try {
