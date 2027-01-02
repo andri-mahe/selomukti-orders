@@ -834,3 +834,32 @@ table td { min-height: 40px; }
   .detail-grid-2 { grid-template-columns: 1fr; }
   .detail-col-side { position: static; top: auto; }
 }
+
+/* ===== Halaman Prioritas ===== */
+.prio-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+.prio-table-col { min-width: 0; }
+.prio-detail-col { position: sticky; top: 120px; }
+.prio-selected {
+  background: #E1F4FB !important;
+}
+.prio-selected td { border-color: #00AFEF; }
+.prio-check {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink);
+}
+.prio-check input[type="checkbox"] {
+  width: 18px; height: 18px; accent-color: #00AFEF; cursor: pointer;
+}
+.prio-empty {
+  grid-column: 1 / -1;
+  padding: 40px 20px; text-align: center; color: var(--muted); font-size: 14px;
+}
+@media (max-width: 900px) {
+  .prio-layout { grid-template-columns: 1fr; }
+  .prio-detail-col { position: static; top: auto; }
+}

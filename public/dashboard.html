@@ -215,22 +215,56 @@
     <section id="secPrioritas" class="section">
       <div class="page-header">
         <div class="page-breadcrumbs">Ruang kerja</div>
-        <div class="page-title">Pengaturan prioritas</div>
-        <div class="page-sub">Kelola prioritas pesanan yang sedang berjalan.</div>
+        <div class="page-title">Prioritas pesanan</div>
+        <div class="page-sub">Prioritas adalah label informasi saja. Antrean produksi tetap diurutkan menurut waktu pengambilan.</div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Pesanan</th>
-              <th>Pelanggan</th>
-              <th>Prioritas</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tblPrioritasRows"></tbody>
-        </table>
+      <div class="prio-layout">
+        <div class="prio-table-col">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pesanan</th>
+                  <th>Pelanggan</th>
+                  <th>Pengambilan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tblPrioritasRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="prio-detail-col">
+          <div class="detail-card" id="prioDetail">
+            <div class="detail-card-title">Detail pesanan</div>
+            <div class="prio-empty" id="prioEmpty">Pilih pesanan dari daftar untuk diatur prioritasnya.</div>
+            <div class="prio-content" id="prioContent" style="display:none;">
+              <div class="dl-grid">
+                <div class="dl-row">
+                  <span class="dl-label">Pesanan</span>
+                  <span class="dl-val" id="prioNomor">-</span>
+                </div>
+                <div class="dl-row">
+                  <span class="dl-label">Pelanggan</span>
+                  <span class="dl-val" id="prioCust">-</span>
+                </div>
+                <div class="dl-row">
+                  <span class="dl-label">Status produksi</span>
+                  <span class="tag tag-current" id="prioStatusTag">-</span>
+                </div>
+                <div class="dl-row dl-row-stack">
+                  <label class="prio-check">
+                    <input type="checkbox" id="prioCheck">
+                    <span>Tandai sebagai prioritas</span>
+                  </label>
+                </div>
+              </div>
+              <p class="detail-note" id="prioNote">Pesanan prioritas ditandai di daftar untuk ditangani lebih dulu.</p>
+              <button class="btn primary" id="prioSimpan" style="width:100%; margin-top:12px;">Simpan prioritas</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

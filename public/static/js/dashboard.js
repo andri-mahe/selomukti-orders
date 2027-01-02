@@ -115,49 +115,86 @@ async function renderDashboard() {
 }
 
 /* ---------- Prioritas ---------- */
+let prioritasOrders = [];
+let prioritasSelectedId = null;
+
 async function renderPrioritas() {
   $$(".app-main .section").forEach(s => s.classList.remove("active"));
   el("secPrioritas").classList.add("active");
   await loadPrioritas();
+  el("prioSimpan").onclick = savePrioritas;
 }
 
 async function loadPrioritas() {
   try {
     const rows = await api("/pesanan");
-    const active = rows.filter(r => r.status_alur !== "03");
+    prioritasOrders = rows.filter(r => r.status_alur !== "03");
     const t = el("tblPrioritasRows");
+    const empty = el("prioEmpty");
+    const content = el("prioContent");
     t.innerHTML = "";
-    if (!active.length) {
+    if (!prioritasOrders.length) {
       t.innerHTML = `<tr><td colspan="5" class="empty">Belum ada pesanan aktif</td></tr>`;
+      empty.style.display = "block";
+      content.style.display = "none";
       return;
     }
+    empty.style.display = "block";
+    content.style.display = "none";
+    prioritasSelectedId = null;
+    const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
     const stepLabel = { "01": "belum diproses", "02": "sedang dikerjakan", "03": "telah selesai" };
-    active.forEach(r => {
-      t.innerHTML += `<tr>
-        <td class="td-id">${esc(r.nomor_pesanan)}<br><small class="td-customer">${esc(r.nama_pelanggan)}</small></td>
-        <td>${esc(r.jenis_layanan || "-")}</td>
-        <td><select class="prio-sel" data-id="${r.id}" onchange="setPrioritas(this)">
-          <option value="normal" ${r.prioritas==="normal"?"selected":""}>Normal</option>
-          <option value="tinggi" ${r.prioritas==="tinggi"?"selected":""}>Tinggi</option>
-          <option value="rendah" ${r.prioritas==="rendah"?"selected":""}>Rendah</option>
-        </select></td>
-        <td><span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span></td>
-        <td><button class="btn-text" onclick="detailPesanan('${r.id}')">Edit</button></td>
+    prioritasOrders.forEach(r => {
+      const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
+      const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
+      const waktuCell = jam ? `<span class="td-pengambilan"><span class="peng-date">${tgl}</span><span class="peng-time">${jam.replace(":", ".")}</span></span>` : tgl;
+      const isPrio = r.prioritas === "tinggi";
+      const prioBadge = isPrio ? `<span class="tag tag-priority" style="font-size:11px;padding:2px 6px;">Prioritas</span>` : "";
+      const statusTag = `<span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span>`;
+      t.innerHTML += `<tr class="${isPrio ? "prio-selected" : ""}" onclick="selectPrioritas('${r.id}', this)">
+        <td class="td-id"><div class="td-id-row"><strong>${esc(r.nomor_pesanan)}</strong>${prioBadge}</div><small class="td-customer td-id-sub">${esc(r.nama_pelanggan)}</small></td>
+        <td>${waktuCell}</td>
+        <td>${statusTag}</td>
+        <td><button class="btn-text">${isPrio ? "Prioritas" : "Tandai prioritas"}</button></td>
       </tr>`;
     });
   } catch (e) { console.error(e); }
 }
 
-async function setPrioritas(sel) {
+window.selectPrioritas = function(id, rowEl) {
+  const r = prioritasOrders.find(o => o.id === id);
+  if (!r) return;
+  prioritasSelectedId = id;
+  // highlight row
+  $$("#tblPrioritasRows tr").forEach(tr => tr.classList.remove("prio-selected"));
+  if (rowEl) rowEl.classList.add("prio-selected");
+  // show detail panel
+  const empty = el("prioEmpty");
+  const content = el("prioContent");
+  empty.style.display = "none";
+  content.style.display = "block";
+  el("prioNomor").textContent = r.nomor_pesanan;
+  el("prioCust").textContent = r.nama_pelanggan || "-";
+  const stepLabel = { "01": "belum diproses", "02": "sedang dikerjakan", "03": "telah selesai" };
+  const tag = el("prioStatusTag");
+  tag.textContent = stepLabel[r.status_alur] || r.status_alur;
+  tag.className = "tag tag-current";
+  el("prioCheck").checked = r.prioritas === "tinggi";
+};
+
+async function savePrioritas() {
+  if (!prioritasSelectedId) return;
+  const r = prioritasOrders.find(o => o.id === prioritasSelectedId);
+  if (!r) return;
+  const val = el("prioCheck").checked ? "tinggi" : "normal";
   try {
-    await api("/pesanan/" + sel.dataset.id, {
+    await api("/pesanan/" + r.id, {
       method: "PATCH",
-      body: JSON.stringify({ prioritas: sel.value })
+      body: JSON.stringify({ prioritas: val })
     });
-    alert("Prioritas diperbarui");
     await loadPrioritas();
-    await loadPesanan("tblPesananRows");
-  } catch (e) { alert("Gagal: " + e.message); }
+  } catch (e) { alert("Gagal simpan prioritas: " + e.message); }
 }
 
 /* ---------- Detail Akun ---------- */
