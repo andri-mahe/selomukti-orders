@@ -27,13 +27,13 @@ a { color: var(--navy); text-decoration: none; }
 /* ===== Login (Figma 01) ===== */
 /* Desktop: split kiri-kanan (1440px Figma frame) */
 @media (min-width: 769px) {
-  .section.active.login-shell { min-height: 100vh; display: flex; flex-direction: row; }
+  .login-shell { min-height: 100vh; display: flex; flex-direction: row; }
   .login-left { flex: 0 0 42%; max-width: 680px; background: var(--navy); color: #fff; display: flex; flex-direction: column; position: relative; overflow: hidden; }
   .login-right { flex: 1; min-width: 0; background: var(--white); display: flex; align-items: center; justify-content: center; padding: 0 48px; }
 }
 /* Mobile: stack */
 @media (max-width: 768px) {
-  .section.active.login-shell { min-height: 100vh; display: flex; flex-direction: column; }
+  .login-shell { min-height: 100vh; display: flex; flex-direction: column; }
   .login-left { flex: 0 0 auto; min-height: 300px; background: var(--navy); color: #fff; display: flex; flex-direction: column; position: relative; overflow: hidden; }
   .login-right { flex: 1; background: var(--white); display: flex; align-items: center; justify-content: center; padding: 24px; }
 }
