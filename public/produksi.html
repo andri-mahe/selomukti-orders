@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antrean Produksi — BUMDes Selokaton Selo Mukti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ============ APP SHELL ============ -->
+<div id="secApp" class="app-shell">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-gradient-strip"></div>
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <img src="/static/img/logo-selomukti.png" alt="Selomukti" style="height:44px;width:auto;object-fit:contain;">
+        <div class="brand-text">
+          <div class="brand-line1">BUMDes <span class="brand-navy">SELOKATON</span></div>
+          <div class="brand-line2"><span class="brand-pink">SELO</span> <span class="brand-blue">MUKTI</span></div>
+          <div class="brand-sub">Digital Printing &amp; Foto Copy</div>
+        </div>
+      </div>
+      <div class="app-header-center">
+        <div class="app-sys-label">Sistem Informasi</div>
+        <div class="app-sys-title">Pesanan &amp; Produksi</div>
+      </div>
+      <div class="app-user-right">
+        <button id="appRolePill" class="desainer-pill">Produksi</button>
+        <span id="appAvatar" class="avatar">👤</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="app-nav">
+    <div class="nav-group">
+      <span class="nav-label">RUANG KERJA</span>
+      <div class="nav-item active" data-sec="secAntrean">
+        <span class="icon nav-icon-queue">📋</span>Antrean produksi
+      </div>
+    </div>
+    <div class="nav-group" style="margin-top: 8px;">
+      <span class="nav-label">AKUN</span>
+      <div class="nav-item" data-sec="secAkun">
+        <span class="icon nav-icon-akun">👤</span>Detail akun
+      </div>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-group nav-logout">
+      <div class="nav-item" id="navKeluar">
+        <span class="icon nav-icon-keluar">↗</span>Keluar
+      </div>
+    </div>
+    <div class="nav-footer">
+      <div class="nav-footer-name">SELOMUKTI</div>
+      <div class="nav-footer-sub">Digital Printing</div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="app-main">
+
+    <!-- ===== Antrean Produksi ===== -->
+    <section id="secAntrean" class="section active">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Produksi</div>
+        <div class="page-title">Antrean Produksi</div>
+        <div class="page-sub">Antrian produksi diurutkan menurut waktu pengambilan terlebih dahulu. Kartu statistik menampilkan semua pesanan, tabel hanya yang aktif.</div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-01">📄</div>
+          <div>
+            <div class="value" id="stat01">–</div>
+            <div class="label">belum diproses</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-02">🖨️</div>
+          <div>
+            <div class="value" id="stat02">–</div>
+            <div class="label">sedang dikerjakan</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-03">✓</div>
+          <div>
+            <div class="value" id="stat03">–</div>
+            <div class="label">telah selesai</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel antrean aktif -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pesanan</th>
+              <th>Pengambilan</th>
+              <th>Jenis cetak</th>
+              <th>Status produksi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblPesananRows"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="tblPesananInfo2">Menampilkan –</span>
+        <span>Pesanan yang telah selesai tidak ditampilkan di antrean aktif.</span>
+      </div>
+    </section>
+
+    <!-- ===== Detail Pesanan ===== -->
+    <section id="secDetailPesanan" class="section">
+      <div class="page-header">
+        <div class="detail-breadcrumb">
+          <a href="#" id="backKeDaftar">← Kembali ke antrean</a>
+        </div>
+        <div class="detail-head">
+          <div>
+            <h2 class="detail-title">Pekerjaan <span id="dNomor">…</span> <span class="tag tag-priority" id="dPrioritasTag" style="display:none;">Prioritas</span></h2>
+            <p class="detail-sub">Lihat informasi pesanan dan perkembangan produksi.</p>
+          </div>
+        </div>
+      </div>
+      <div id="detailErr" class="err"></div>
+
+      <div class="detail-grid detail-grid-2">
+        <!-- Kolom kiri: informasi + rincian cetak -->
+        <div class="detail-col">
+          <div class="detail-card">
+            <div class="detail-card-title">Informasi pelanggan &amp; jadwal</div>
+            <div class="dl-grid">
+              <div class="dl-row"><span class="dl-label">Pelanggan</span><span class="dl-val" id="dCust">-</span></div>
+              <div class="dl-row"><span class="dl-label">Kontak</span><span class="dl-val" id="dKontak">-</span></div>
+              <div class="dl-row"><span class="dl-label">Nomor pesanan</span><span class="dl-val" id="dNomorKecil">-</span></div>
+              <div class="dl-row"><span class="dl-label">Waktu pesan</span><span class="dl-val" id="dWaktuPesan">-</span></div>
+              <div class="dl-row"><span class="dl-label">Waktu pengambilan</span><span class="dl-val" id="dJamPengambilan">-</span></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card-title">Rincian cetak</div>
+            <div class="rincian">
+              <div class="rincian-row"><span class="rincian-label">Jenis cetak</span><span class="rincian-val" id="dJenis">-</span></div>
+              <div class="rincian-row"><span class="rincian-label">Spesifikasi cetak</span><span class="rincian-val" id="dSpesifik">-</span></div>
+              <div class="rincian-row"><span class="rincian-label">Jumlah</span><span class="rincian-val" id="dJumlah">-</span></div>
+              <div class="rincian-row"><span class="rincian-label">Catatan</span><span class="rincian-val rincian-catatan" id="dCatatan">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom kanan: perbarui status produksi (hanya produksi) -->
+        <div class="detail-col detail-col-side" id="dStatusPanel">
+          <div class="detail-card">
+            <div class="detail-card-title">Perbarui status produksi</div>
+            <div class="dl-grid">
+              <div class="dl-row dl-row-stack">
+                <select id="dStatusSel" class="select-sm" style="width:100%;">
+                  <option value="01">01 Belum diproses</option>
+                  <option value="02">02 Sedang dikerjakan</option>
+                  <option value="03">03 Telah selesai</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn primary" id="dSimpanStatus" style="margin-top:12px;width:100%;">Simpan status</button>
+            <p class="detail-note" style="margin-top:12px;">Status "telah selesai" akan memindahkan pesanan keluar antrean aktif, namun data tetap dapat dicari.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Detail Akun ===== -->
+    <section id="secAkun" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Akun</div>
+        <div class="page-title">Detail akun</div>
+        <div class="page-sub">Informasi login Anda.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Nilai</th></tr></thead>
+          <tbody id="tblAkunRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="/static/js/core.js"></script>
+<script src="/static/js/produksi.js"></script>
+</body>
+</html>

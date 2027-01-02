@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — BUMDes Selokaton Selo Mukti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ============ APP SHELL ============ -->
+<div id="secApp" class="app-shell">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-gradient-strip"></div>
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <img src="/static/img/logo-selomukti.png" alt="Selomukti" style="height:44px;width:auto;object-fit:contain;">
+        <div class="brand-text">
+          <div class="brand-line1">BUMDes <span class="brand-navy">SELOKATON</span></div>
+          <div class="brand-line2"><span class="brand-pink">SELO</span> <span class="brand-blue">MUKTI</span></div>
+          <div class="brand-sub">Digital Printing &amp; Foto Copy</div>
+        </div>
+      </div>
+      <div class="app-header-center">
+        <div class="app-sys-label">Sistem Informasi</div>
+        <div class="app-sys-title">Pesanan &amp; Produksi</div>
+      </div>
+      <div class="app-user-right">
+        <button id="appRolePill" class="desainer-pill">Desainer/CS</button>
+        <span id="appAvatar" class="avatar">👤</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="app-nav">
+    <div class="nav-group">
+    <span class="nav-label">RUANG KERJA</span>
+    <div class="nav-item active" data-sec="secDashboard">
+      <span class="icon nav-icon-list">☰</span>Daftar pesanan
+    </div>
+    </div>
+    <div class="nav-group" style="margin-top: 8px;">
+      <span class="nav-label">AKUN</span>
+      <div class="nav-item" data-sec="secAkun">
+        <span class="icon nav-icon-akun">👤</span>Detail akun
+      </div>
+      <div class="nav-item" data-sec="secPrioritas">
+        <span class="icon nav-icon-prioritas">🚩</span>Prioritas
+      </div>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-group nav-logout">
+      <div class="nav-item" id="navKeluar">
+        <span class="icon nav-icon-keluar">↗</span>Keluar
+      </div>
+    </div>
+    <div class="nav-footer">
+      <div class="nav-footer-name">SELOMUKTI</div>
+      <div class="nav-footer-sub">Digital Printing</div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="app-main">
+
+    <!-- ===== Daftar Pesanan (Dashboard) ===== -->
+    <section id="secDashboard" class="section active">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Pesanan</div>
+        <div class="page-title">Daftar pesanan</div>
+        <div class="page-sub">Catat pesanan, periksa jadwal pengambilan, dan pantau prosesnya.</div>
+      </div>
+
+      <div class="page-actions">
+        <button class="btn primary" id="btnTambahPesanan"><span>+</span> Tambah pesanan</button>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-01">📄</div>
+          <div>
+            <div class="value" id="stat01">–</div>
+            <div class="label">belum diproses</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-02">🖨️</div>
+          <div>
+            <div class="value" id="stat02">–</div>
+            <div class="label">sedang dikerjakan</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-03">✓</div>
+          <div>
+            <div class="value" id="stat03">–</div>
+            <div class="label">telah selesai</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & filter -->
+      <div class="filter-row">
+        <span class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="inpCari" placeholder="Cari nomor pesanan atau nama pelanggan">
+        </span>
+        <select id="inpStatus" class="select-sm">
+          <option value="">Semua status</option>
+          <option value="01">Belum diproses</option>
+          <option value="02">Sedang dikerjakan</option>
+          <option value="03">Telah selesai</option>
+        </select>
+        <span class="count-badge" id="tblPesananInfo">Menampilkan –</span>
+      </div>
+
+      <!-- Tabel pesanan -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pesanan</th>
+              <th>Pengambilan</th>
+              <th>Jenis cetak</th>
+              <th>Status produksi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblPesananRows"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="tblPesananInfo2">Menampilkan –</span>
+        <span>Termasuk pesanan yang telah selesai</span>
+      </div>
+    </section>
+
+    <!-- ===== Form Tambah Pesanan ===== -->
+    <section id="secFormPesanan" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja / Tambah</div>
+        <div class="page-title">Tambah pesanan</div>
+        <div class="page-sub">Catat pesanan baru dan atur prioritas produksinya.</div>
+      </div>
+
+      <form id="formPesanan" class="form-card form-tambah">
+        <div class="form-head">
+          <div class="form-title">Tambah pesanan</div>
+          <div class="form-sub">Lengkapi data pelanggan dan rincian cetak. Kolom bertanda * wajib diisi.</div>
+        </div>
+        <div id="pesananErr" class="err"></div>
+        <div class="form-body">
+          <div class="form-left">
+            <fieldset class="fgroup">
+              <legend>Data pelanggan &amp; pengambilan</legend>
+              <div class="fgrid fgrid-2">
+                <div class="input-group">
+                  <label>Nama pelanggan *</label>
+                  <input id="pCust" type="text" placeholder="Nama pelanggan" required>
+                </div>
+                <div class="input-group">
+                  <label>Kontak</label>
+                  <input id="pKontak" type="text" placeholder="08xx-xxxx-0004">
+                </div>
+                <div class="input-group">
+                  <label>Tanggal pengambilan *</label>
+                  <input id="pDeadline" type="date">
+                </div>
+                <div class="input-group">
+                  <label>Waktu</label>
+                  <input id="pWaktu" type="text" placeholder="09.00" maxlength="5">
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Rincian cetak</legend>
+              <div class="fgrid fgrid-3">
+                <div class="input-group">
+                  <label>Jenis cetak</label>
+                  <select id="pLayanan">
+                    <option value="MMT / spanduk">MMT / spanduk</option>
+                    <option value="stiker">Stiker</option>
+                    <option value="brosur">Brosur</option>
+                    <option value="cetak_standar">Cetak Standar</option>
+                    <option value="laminasi">Laminasi</option>
+                    <option value="banner">Banner</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Spesifikasi</label>
+                  <input id="pUkuran" type="text" placeholder="Frontlite · 2 × 1 m">
+                </div>
+                <div class="input-group">
+                  <label>Jumlah</label>
+                  <input id="pJumlah" type="number" min="1" value="1">
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Catatan (opsional)</legend>
+              <div class="input-group">
+                <textarea id="pCatatan" rows="3" placeholder="Cetak sesuai ukuran yang tercantum."></textarea>
+              </div>
+            </fieldset>
+            <input type="hidden" id="pNomor">
+            <input type="hidden" id="pHarga">
+            <select id="pPrioritas" hidden>
+              <option value="normal">Normal</option>
+              <option value="tinggi">Tinggi</option>
+              <option value="rendah">Rendah</option>
+            </select>
+            <select id="pStatus" hidden>
+              <option value="01">01 Belum diproses</option>
+              <option value="02">02 Sedang dikerjakan</option>
+              <option value="03">03 Telah selesai</option>
+            </select>
+          </div>
+          <aside class="form-right">
+            <div class="info-card">
+              <div class="info-title">Informasi pesanan</div>
+              <div class="info-row">
+                <span class="info-label">Nomor pesanan</span>
+                <span class="info-val" id="infoNomor">Dibuat saat disimpan</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Status awal</span>
+                <span class="info-val"><span class="tag tag-01" id="infoStatus">Belum diproses</span></span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Prioritas</span>
+                <span class="info-val" id="infoPrioritas">Normal</span>
+              </div>
+              <div class="info-note">Pastikan waktu pengambilan benar.</div>
+              <div class="info-actions">
+                <button type="button" class="btn" id="btnBatalForm">Batal</button>
+                <button type="submit" class="btn primary">Simpan pesanan</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Detail Pesanan ===== -->
+    <section id="secDetailPesanan" class="section">
+      <div class="page-header">
+        <div class="detail-breadcrumb">
+          <a href="#" id="backKeDaftar">← Kembali ke daftar pesanan</a>
+        </div>
+        <div class="detail-head">
+          <div>
+            <h2 class="detail-title">Pekerjaan <span id="dNomor">…</span> <span class="tag tag-priority" id="dPrioritasTag" style="display:none;">Prioritas</span></h2>
+            <p class="detail-sub">Lihat informasi pesanan dan perkembangan produksi.</p>
+          </div>
+        </div>
+      </div>
+      <div id="detailErr" class="err"></div>
+
+      <div class="detail-grid detail-grid-2">
+        <!-- Kolom kiri: informasi + rincian cetak -->
+        <div class="detail-col">
+          <div class="detail-card">
+            <div class="detail-card-title">Informasi pelanggan &amp; jadwal</div>
+            <div class="dl-grid">
+              <div class="dl-row"><span class="dl-label">Pelanggan</span><span class="dl-val" id="dCust">-</span></div>
+              <div class="dl-row"><span class="dl-label">Kontak</span><span class="dl-val" id="dKontak">-</span></div>
+              <div class="dl-row"><span class="dl-label">Nomor pesanan</span><span class="dl-val" id="dNomorKecil">-</span></div>
+              <div class="dl-row"><span class="dl-label">Waktu pesan</span><span class="dl-val" id="dWaktuPesan">-</span></div>
+              <div class="dl-row"><span class="dl-label">Waktu pengambilan</span><span class="dl-val" id="dJamPengambilan">-</span></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card-title">Rincian cetak</div>
+            <div class="rincian">
+              <div class="rincian-row"><span class="rincian-label">Jenis cetak</span><span class="rincian-val" id="dJenis">-</span></div>
+              <div class="rincian-row"><span class="rincian-label">Spesifikasi cetak</span><span class="rincian-val" id="dSpesifik">-</span></div>
+              <div class="rincian-row"><span class="rincian-label">Jumlah</span><span class="rincian-val" id="dJumlah">-</span></div>
+              <div class="rincian-row"><span class="rincian-label">Catatan</span><span class="rincian-val rincian-catatan" id="dCatatan">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom kanan: aksi (untuk non-produksi: Edit pesanan) -->
+        <div class="detail-col detail-col-side" id="dEditCard">
+          <div class="detail-card">
+            <div class="detail-card-title">Aksi lain</div>
+            <button type="button" class="btn" id="btnEditPesanan" style="width:100%;">Edit pesanan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Detail Akun ===== -->
+    <section id="secAkun" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Akun</div>
+        <div class="page-title">Detail akun</div>
+        <div class="page-sub">Informasi login Anda.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Nilai</th></tr></thead>
+          <tbody id="tblAkunRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Prioritas ===== -->
+    <section id="secPrioritas" class="section">
+      <div class="page-header">
+        <div class="page-breadcrumbs">Ruang kerja</div>
+        <div class="page-title">Pengaturan prioritas</div>
+        <div class="page-sub">Kelola prioritas pesanan yang sedang berjalan.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pesanan</th>
+              <th>Pelanggan</th>
+              <th>Prioritas</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tblPrioritasRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Edit Pesanan -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div style="font-size:24px;font-weight:700;color:var(--ink);margin-bottom:16px;">✏️ Edit Pesanan</div>
+      <form id="formEdit">
+        <div class="inputs">
+          <div class="input-group" style="grid-column: span 2;">
+            <label>ID</label>
+            <input id="eId" type="text" readonly style="background:#f3f4f6;">
+          </div>
+          <div class="input-group" style="grid-column: span 2;">
+            <label>Nomor Pesanan</label>
+            <input id="eNomor" type="text" readonly>
+          </div>
+          <div class="input-group">
+            <label>Nama Pelanggan</label>
+            <input id="eCust" type="text" required>
+          </div>
+          <div class="input-group">
+            <label>Jenis Layanan</label>
+            <input id="eLayanan" type="text">
+          </div>
+          <div class="input-group">
+            <label>Ukuran</label>
+            <input id="eUkuran" type="text">
+          </div>
+          <div class="input-group">
+            <label>Jumlah</label>
+            <input id="eJumlah" type="number" min="0">
+          </div>
+          <div class="input-group">
+            <label>Harga Total</label>
+            <input id="eHarga" type="number" min="0" step="any">
+          </div>
+          <div class="input-group">
+            <label>Prioritas</label>
+            <select id="ePrioritas">
+              <option value="normal">Normal</option>
+              <option value="tinggi">Tinggi</option>
+              <option value="rendah">Rendah</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Status Alur</label>
+            <select id="eStatus">
+              <option value="01">01 Belum diproses</option>
+              <option value="02">02 Sedang dikerjakan</option>
+              <option value="03">03 Telah selesai</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Deadline</label>
+            <input id="eDeadline" type="date">
+          </div>
+          <div class="input-group" style="grid-column: span 2;">
+            <label>Catatan Produksi</label>
+            <textarea id="eCatatan" rows="2"></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button type="button" class="btn" id="closeEdit">Batal</button>
+          <button type="submit" class="btn primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/js/core.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
