@@ -122,6 +122,9 @@ async function renderDashboard() {
   if (! (user && user.role === "produksi")) {
     if (ph) ph.textContent = "Daftar pesanan";
     if (ps) ps.textContent = "Catat pesanan, periksa jadwal pengambilan, dan pantau prosesnya.";
+  } else {
+    el("stat03").closest(".stat-card") && (el("stat03").closest(".stat-card").style.display = "");
+    el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "none");
   }
   try {
     const s = await api("/dashboard/stats");
@@ -156,8 +159,8 @@ async function renderAntrean() {
 /* ---------- Antrean Aktif (Dashboard Produksi) ---------- */
 async function renderAntreanAktif() {
   const ph = document.querySelector(".page-title"); const ps = document.querySelector(".page-sub");
-  if (ph) ph.textContent = "Pekerjaan Aktif";
-  if (ps) ps.textContent = "Antrian produksi diurutkan menurut waktu pengambilan terlebih dahulu. Pesanan selesai tidak ditampilkan.";
+  if (ph) ph.textContent = "Antrean Produksi";
+  if (ps) ps.textContent = "Antrian produksi diurutkan menurut waktu pengambilan terlebih dahulu. Kartu statistik menampilkan semua pesanan, tabel hanya yang aktif.";
   try {
     const rows = await api("/pesanan");
     const active = rows.filter(r => r.status_alur !== "03");
