@@ -118,6 +118,11 @@ function logout() {
 /* ---------- Dashboard (Daftar Pesanan) ---------- */
 async function renderDashboard() {
   navTo("secDashboard");
+  const ph = el("page-title"); const ps = el("page-sub");
+  if (! (user && user.role === "produksi")) {
+    if (ph) ph.textContent = "Daftar pesanan";
+    if (ps) ps.textContent = "Catat pesanan, periksa jadwal pengambilan, dan pantau prosesnya.";
+  }
   try {
     const s = await api("/dashboard/stats");
     el("stat01").textContent = s.by_status.find(r => r.status_alur === "01")?.n || 0;
@@ -128,6 +133,17 @@ async function renderDashboard() {
     el("stat02").textContent = "–";
     el("stat03").textContent = "–";
   }
+  // Produksi lihat antrean aktif (diurutkan waktu pengambilan, selesai tidak muncul)
+  if (user && user.role === "produksi") {
+    await renderAntreanAktif();
+    el("stat03").closest(".stat-card") && (el("stat03").closest(".stat-card").style.display = "none");
+    el("inpStatus") && (el("inpStatus").style.display = "none");
+    el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "none");
+    return;
+  }
+  el("stat03").closest(".stat-card") && (el("stat03").closest(".stat-card").style.display = "");
+  el("inpStatus") && (el("inpStatus").style.display = "");
+  el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "");
   await loadPesanan("tblPesananRows");
 }
 
@@ -135,6 +151,57 @@ async function renderDashboard() {
 async function renderAntrean() {
   navTo("secAntrean");
   await loadProduksi();
+}
+
+/* ---------- Antrean Aktif (Dashboard Produksi) ---------- */
+async function renderAntreanAktif() {
+  const ph = el("page-title"); const ps = el("page-sub");
+  if (ph) ph.textContent = "Pekerjaan Aktif";
+  if (ps) ps.textContent = "Antrian produksi diurutkan menurut waktu pengambilan terlebih dahulu. Pesanan selesai tidak ditampilkan.";
+  try {
+    const rows = await api("/pesanan");
+    const active = rows.filter(r => r.status_alur !== "03");
+    const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
+    // urutkan menurut tanggal lalu waktu pengambilan (prioritas cuma tag, tidak mengubah urutan)
+    active.sort((a, b) => {
+      const da = a.deadline || ""; const db = b.deadline || "";
+      if (da !== db) return da < db ? -1 : 1;
+      const ja = a.jam_pengambilan || jamDefault[a.nomor_pesanan] || "";
+      const jb = b.jam_pengambilan || jamDefault[b.nomor_pesanan] || "";
+      return ja < jb ? -1 : ja > jb ? 1 : 0;
+    });
+    const t = el("tblPesananRows");
+    t.innerHTML = "";
+    if (!active.length) {
+      t.innerHTML = `<tr><td colspan="5" class="empty">Belum ada pekerjaan aktif</td></tr>`;
+      const info2 = el("tblPesananInfo2"); if (info2) info2.textContent = "Pesanan selesai tidak ditampilkan di antrean aktif.";
+      return;
+    }
+    const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
+    active.forEach(r => {
+      const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
+      const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
+      const jenisMain = esc(r.jenis_layanan || "-");
+      const jenisSub = esc(r.ukuran || "-");
+      const pengambilanCell = jam
+        ? `<span class="td-pengambilan"><span class="peng-date">${tgl}</span><span class="peng-time">${jam.replace(":", ".")}</span></span>`
+        : (tgl);
+      const prioBadge = r.prioritas === "tinggi" ? `<span class="tag tag-priority" style="font-size:11px;padding:2px 6px;margin-left:0;">Prioritas</span>` : "";
+      const statusTag = `<span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span>`;
+      t.innerHTML += `<tr>
+        <td class="td-id"><div class="td-id-row"><strong>${esc(r.nomor_pesanan)}</strong>${prioBadge}</div><small class="td-customer td-id-sub">${esc(r.nama_pelanggan)}</small></td>
+        <td>${pengambilanCell}</td>
+        <td class="td-jenis"><div class="jenis-main">${jenisMain}</div><div class="jenis-sub">${jenisSub}</div></td>
+        <td>${statusTag}</td>
+        <td><div class="action-group"><button class="btn-text" onclick="detailPesanan('${r.id}')">Buka pekerjaan</button></div></td>
+      </tr>`;
+    });
+    const info = el("tblPesananInfo");
+    if (info) info.textContent = `Menampilkan ${active.length} pekerjaan aktif`;
+    const info2 = el("tblPesananInfo2");
+    if (info2) info2.textContent = "Pesanan yang telah selesai tidak ditampilkan di antrean aktif.";
+  } catch (e) { console.error(e); }
 }
 
 /* ---------- Prioritas ---------- */
