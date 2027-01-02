@@ -398,32 +398,44 @@ function renderDetail(r) {
   el("dWaktuPesan").textContent = r.created_at ? fmtDT.format(new Date(r.created_at)) : "-";
   el("dTanggal").textContent = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
   el("dJam").textContent = jamTxt;
+  const jamPeng = el("dJamPengambilan");
+  if (jamPeng) jamPeng.textContent = (r.deadline ? fmtDate.format(new Date(r.deadline)) : "-") + " " + jamTxt;
   el("dJenis").textContent = r.jenis_layanan || "-";
   el("dSpesifik").textContent = r.ukuran || "-";
   el("dJumlah").textContent = (r.jumlah ? r.jumlah + " buah" : "-");
-  el("dCatatan").textContent = r.catatan || "Cetak sesuai ukuran yang tercantum.";
-  const prioEl = el("dPrioritas");
-  prioEl.textContent = (r.prioritas || "normal");
-  prioEl.className = r.prioritas === "tinggi" ? "tag tag-priority" : "tag tag-01";
+  el("dCatatan").textContent = r.catatan || "Tidak ada";
+  const prioTag = el("dPrioritasTag");
+  if (prioTag) prioTag.style.display = r.prioritas === "tinggi" ? "inline-block" : "none";
 
-  // Progres produksi
-  const status = r.status_alur || "01";
-  const order = ["01","02","03"];
-  const idx = order.indexOf(status);
-  document.querySelectorAll("#dProgres .progres-step").forEach(s => {
-    const st = s.dataset.step;
-    s.classList.remove("active","done");
-    const si = order.indexOf(st);
-    if (si < idx) s.classList.add("done");
-    else if (si === idx) s.classList.add("active");
-  });
-  document.querySelectorAll("#dProgres .progres-line").forEach((ln, i) => {
-    ln.classList.toggle("done", i < idx);
-  });
+  // Panel status produksi: hanya produksi yang bisa ubah
+  const statusPanel = el("dStatusPanel");
+  const statusSel = el("dStatusSel");
+  const simpanBtn = el("dSimpanStatus");
+  const isProduksi = user && user.role === "produksi";
+  if (statusSel) statusSel.value = r.status_alur || "01";
+  if (statusPanel) statusPanel.style.display = isProduksi ? "" : "none";
+  if (statusSel) statusSel.disabled = !isProduksi;
+  if (simpanBtn) {
+    simpanBtn.style.display = isProduksi ? "" : "none";
+    simpanBtn.onclick = async () => {
+      if (!isProduksi) { alert("Hanya produksi yang dapat mengubah status."); return; }
+      const val = statusSel.value;
+      simpanBtn.disabled = true;
+      try {
+        await api("/pesanan/" + r.id, { method: "PATCH", body: JSON.stringify({ status_alur: val }) });
+        await api("/produksi/" + r.id, { method: "PATCH", body: JSON.stringify({ current_step: val }) });
+        await renderDashboard();
+        navTo("secDashboard");
+      } catch (e) { alert("Gagal simpan: " + e.message); }
+      finally { simpanBtn.disabled = false; }
+    };
+  }
+  const editCard = el("dEditCard");
+  if (editCard) editCard.style.display = isProduksi ? "none" : "";
 
-  // Tombol back + edit
   el("backKeDaftar").onclick = (e) => { e.preventDefault(); navTo("secDashboard"); };
-  el("btnEditPesanan").onclick = () => editPesanan(r.id);
+  const be = el("btnEditPesanan");
+  if (be) be.onclick = () => editPesanan(r.id);
 }
 
 /* ---------- Modal Edit ---------- */

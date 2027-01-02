@@ -798,3 +798,16 @@ table td { min-height: 40px; }
 @media (max-width: 860px) {
   .detail-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Detail kerja untuk produksi: grid 2 kolom */
+.detail-grid-2 { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+.detail-col-side { position: sticky; top: 120px; }
+.dl-row-stack { display: flex; flex-direction: column; gap: 6px; }
+.detail-note { font-size: 12px; color: #666; margin-top: 10px; }
+
+/* pastikan panel status lebar penuh di sisi kanan */
+@media (max-width: 900px) {
+  .detail-grid-2 { grid-template-columns: 1fr; }
+  .detail-col-side { position: static; top: auto; }
+}
