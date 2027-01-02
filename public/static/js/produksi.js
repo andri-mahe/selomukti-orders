@@ -14,6 +14,11 @@ $$(".nav-item[data-sec]").forEach(n => {
 /* ---------- Logout ---------- */
 el("navKeluar").onclick = logout;
 
+/* ---------- Detail pesanan -> halaman terpisah ---------- */
+function detailPesanan(id) {
+  location.href = "/detail-pesanan.html?id=" + id;
+}
+
 /* ---------- Antrean Produksi (main view) ---------- */
 async function renderAntrean() {
   $$(".app-main .section").forEach(s => s.classList.remove("active"));
@@ -94,67 +99,6 @@ function renderAkun() {
     <tr><td style="font-weight:700;">Role</td><td>${esc(user.role)}</td></tr>
     <tr><td style="font-weight:700;">ID</td><td>${esc(user.id)}</td></tr>
   `;
-}
-
-/* ---------- Detail Pesanan (produksi: panel status) ---------- */
-let _detailId = null;
-async function detailPesanan(id) {
-  _detailId = id;
-  $$(".app-main .section").forEach(s => s.classList.remove("active"));
-  el("secDetailPesanan").classList.add("active");
-  showErr("detailErr", "");
-  el("dCust").textContent = "…";
-  try {
-    const r = await api("/pesanan/" + id);
-    renderDetail(r);
-  } catch (e) { showErr("detailErr", "Gagal muat: " + e.message); }
-}
-
-function renderDetail(r) {
-  const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" });
-  const fmtDT = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-  const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
-  const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
-  const jamTxt = jam ? jam.replace(":", ".") : "-";
-
-  el("dNomor").textContent = r.nomor_pesanan;
-  el("dNomorKecil").textContent = r.nomor_pesanan;
-  el("dCust").textContent = r.nama_pelanggan || "-";
-  el("dKontak").textContent = r.kontak || "-";
-  el("dWaktuPesan").textContent = r.created_at ? fmtDT.format(new Date(r.created_at)) : "-";
-  const jamPeng = el("dJamPengambilan");
-  if (jamPeng) jamPeng.textContent = (r.deadline ? fmtDate.format(new Date(r.deadline)) : "-") + " " + jamTxt;
-  el("dJenis").textContent = r.jenis_layanan || "-";
-  el("dSpesifik").textContent = r.ukuran || "-";
-  el("dJumlah").textContent = (r.jumlah ? r.jumlah + " buah" : "-");
-  el("dCatatan").textContent = r.catatan || "Tidak ada";
-  const prioTag = el("dPrioritasTag");
-  if (prioTag) prioTag.style.display = r.prioritas === "tinggi" ? "inline-block" : "none";
-
-  // Panel status produksi: hanya produksi yang bisa ubah
-  const statusPanel = el("dStatusPanel");
-  const statusSel = el("dStatusSel");
-  const simpanBtn = el("dSimpanStatus");
-  const isProduksi = user && user.role === "produksi";
-  if (statusSel) statusSel.value = r.status_alur || "01";
-  if (statusPanel) statusPanel.style.display = isProduksi ? "" : "none";
-  if (statusSel) statusSel.disabled = !isProduksi;
-  if (simpanBtn) {
-    simpanBtn.style.display = isProduksi ? "" : "none";
-    simpanBtn.onclick = async () => {
-      if (!isProduksi) { alert("Hanya produksi yang dapat mengubah status."); return; }
-      const val = statusSel.value;
-      simpanBtn.disabled = true;
-      try {
-        await api("/pesanan/" + r.id, { method: "PATCH", body: JSON.stringify({ status_alur: val }) });
-        await api("/produksi/" + r.id, { method: "PATCH", body: JSON.stringify({ current_step: val }) });
-        await renderAntrean();
-      } catch (e) { alert("Gagal simpan: " + e.message); }
-      finally { simpanBtn.disabled = false; }
-    };
-  }
-
-  el("backKeDaftar").onclick = (e) => { e.preventDefault(); renderAntrean(); };
 }
 
 /* ---------- Init ---------- */

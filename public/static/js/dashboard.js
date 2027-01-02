@@ -15,6 +15,14 @@ $$(".nav-item[data-sec]").forEach(n => {
 /* ---------- Logout ---------- */
 el("navKeluar").onclick = logout;
 
+/* ---------- Tambah pesanan -> halaman terpisah ---------- */
+el("btnTambahPesanan").onclick = () => { location.href = "/form-tambah.html"; };
+
+/* ---------- Detail pesanan -> halaman terpisah ---------- */
+function detailPesanan(id) {
+  location.href = "/detail-pesanan.html?id=" + id;
+}
+
 /* ---------- Dashboard (Daftar Pesanan) ---------- */
 async function renderDashboard() {
   $$(".app-main .section").forEach(s => s.classList.remove("active"));
@@ -38,13 +46,6 @@ async function renderDashboard() {
     el("stat02").textContent = "–";
     el("stat03").textContent = "–";
   }
-  await loadPesanan("tblPesananRows");
-}
-
-/* ---------- Antrean (view-only read, redirect note) ---------- */
-async function renderAntrean() {
-  $$(".app-main .section").forEach(s => s.classList.remove("active"));
-  el("secAntrean").classList.add("active");
   await loadPesanan("tblPesananRows");
 }
 
@@ -76,7 +77,7 @@ async function loadPrioritas() {
           <option value="rendah" ${r.prioritas==="rendah"?"selected":""}>Rendah</option>
         </select></td>
         <td><span class="tag tag-${r.status_alur}">${stepLabel[r.status_alur] || r.status_alur}</span></td>
-        <td><button class="btn-text" onclick="editPesanan('${r.id}')">Edit</button></td>
+        <td><button class="btn-text" onclick="detailPesanan('${r.id}')">Edit</button></td>
       </tr>`;
     });
   } catch (e) { console.error(e); }
@@ -105,69 +106,6 @@ function renderAkun() {
     <tr><td style="font-weight:700;">ID</td><td>${esc(user.id)}</td></tr>
   `;
 }
-
-/* ---------- Form Tambah Pesanan ---------- */
-el("btnTambahPesanan").onclick = openFormPesanan;
-el("btnBatalForm").onclick = () => renderDashboard();
-
-function openFormPesanan() {
-  $$(".app-main .section").forEach(s => s.classList.remove("active"));
-  el("secFormPesanan").classList.add("active");
-  el("formPesanan").reset();
-  el("pNomor").value = genNomor();
-  el("pJumlah").value = 1;
-  el("pStatus").value = "01";
-  showErr("pesananErr", "");
-}
-
-function genNomor() {
-  const d = new Date().toISOString().slice(0,10).replace(/-/g,"");
-  return "ORM-" + d + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
-}
-
-const pPrioForm = el("pPrioritas"), pStatusForm = el("pStatus");
-const infoPrioritas = el("infoPrioritas"), infoNomor = el("infoNomor");
-function syncInfoForm() {
-  if (pPrioForm && infoPrioritas) infoPrioritas.textContent = pPrioForm.options[pPrioForm.selectedIndex].text;
-  if (infoNomor) infoNomor.textContent = el("pNomor").value || "Dibuat saat disimpan";
-}
-if (pPrioForm) { pPrioForm.addEventListener("change", syncInfoForm); pStatusForm && pStatusForm.addEventListener("change", syncInfoForm); }
-
-el("formPesanan").onsubmit = async (ev) => {
-  ev.preventDefault();
-  showErr("pesananErr", "");
-  const btn = $("button[type=submit]", el("formPesanan"));
-  btn.disabled = true;
-  const nomor = el("pNomor").value || genNomor();
-  el("pNomor").value = nomor;
-  try {
-    await api("/pesanan", {
-      method: "POST",
-      body: JSON.stringify({
-        nomor_pesanan: nomor,
-        nama_pelanggan: el("pCust").value,
-        kontak: el("pKontak") ? el("pKontak").value : null,
-        jenis_layanan: el("pLayanan").value,
-        ukuran: el("pUkuran").value,
-        jumlah: el("pJumlah").value,
-        harga_total: el("pHarga").value,
-        catatan: el("pCatatan") ? el("pCatatan").value : null,
-        prioritas: el("pPrioritas").value,
-        status_alur: el("pStatus").value,
-        deadline: el("pDeadline").value || null,
-        jam_pengambilan: el("pWaktu") ? el("pWaktu").value || null : null
-      })
-    });
-    el("formPesanan").reset();
-    el("pNomor").value = genNomor();
-    await loadPesanan("tblPesananRows");
-    renderDashboard();
-  } catch (e) {
-    showErr("pesananErr", e.message);
-  } finally {
-    btn.disabled = false;
-  }
-};
 
 /* ---------- Load tabel pesanan ---------- */
 async function loadPesanan(tableId, statusFilter) {
@@ -203,7 +141,7 @@ async function loadPesanan(tableId, statusFilter) {
         <td>${statusTag}</td>
         <td><div class="action-group">
           <button class="btn-text" onclick="detailPesanan('${r.id}')">Detail</button>
-          <button class="btn edit" onclick="editPesanan('${r.id}')">Edit</button>
+          <button class="btn edit" onclick="detailPesanan('${r.id}')">Edit</button>
         </div></td>
       </tr>`;
     });
@@ -214,105 +152,6 @@ async function loadPesanan(tableId, statusFilter) {
     if (info2) info2.textContent = msg;
   } catch (e) { console.error(e); }
 }
-
-/* ---------- Detail Pesanan ---------- */
-let _detailId = null;
-async function detailPesanan(id) {
-  _detailId = id;
-  $$(".app-main .section").forEach(s => s.classList.remove("active"));
-  el("secDetailPesanan").classList.add("active");
-  showErr("detailErr", "");
-  el("dCust").textContent = "…";
-  try {
-    const r = await api("/pesanan/" + id);
-    renderDetail(r);
-  } catch (e) { showErr("detailErr", "Gagal muat: " + e.message); }
-}
-
-function renderDetail(r) {
-  const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" });
-  const fmtDT = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-  const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
-  const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
-  const jamTxt = jam ? jam.replace(":", ".") : "-";
-
-  el("dNomor").textContent = r.nomor_pesanan;
-  el("dNomorKecil").textContent = r.nomor_pesanan;
-  el("dCust").textContent = r.nama_pelanggan || "-";
-  el("dKontak").textContent = r.kontak || "-";
-  el("dWaktuPesan").textContent = r.created_at ? fmtDT.format(new Date(r.created_at)) : "-";
-  const jamPeng = el("dJamPengambilan");
-  if (jamPeng) jamPeng.textContent = (r.deadline ? fmtDate.format(new Date(r.deadline)) : "-") + " " + jamTxt;
-  el("dJenis").textContent = r.jenis_layanan || "-";
-  el("dSpesifik").textContent = r.ukuran || "-";
-  el("dJumlah").textContent = (r.jumlah ? r.jumlah + " buah" : "-");
-  el("dCatatan").textContent = r.catatan || "Tidak ada";
-  const prioTag = el("dPrioritasTag");
-  if (prioTag) prioTag.style.display = r.prioritas === "tinggi" ? "inline-block" : "none";
-
-  const isProduksi = user && user.role === "produksi";
-  const statusPanel = el("dStatusPanel");
-  const statusSel = el("dStatusSel");
-  const simpanBtn = el("dSimpanStatus");
-  const editCard = el("dEditCard");
-
-  // Non-produksi (admin/desainer): hanya Edit pesanan, tidak ada panel status
-  if (statusPanel) statusPanel.style.display = "none";
-  if (editCard) editCard.style.display = "";
-
-  el("backKeDaftar").onclick = (e) => { e.preventDefault(); renderDashboard(); };
-  const be = el("btnEditPesanan");
-  if (be) be.onclick = () => editPesanan(r.id);
-}
-
-/* ---------- Modal Edit ---------- */
-async function editPesanan(id) {
-  try {
-    const r = await api("/pesanan/" + id);
-    el("eId").value = r.id;
-    el("eNomor").value = r.nomor_pesanan;
-    el("eCust").value = r.nama_pelanggan;
-    el("eLayanan").value = r.jenis_layanan || "";
-    el("eUkuran").value = r.ukuran || "";
-    el("eJumlah").value = r.jumlah || "";
-    el("eHarga").value = r.harga_total || "";
-    el("ePrioritas").value = r.prioritas || "normal";
-    el("eStatus").value = r.status_alur || "01";
-    el("eDeadline").value = r.deadline || "";
-    if (user && user.role !== "produksi") el("eStatus").disabled = true;
-    el("eCatatan").value = r.catatan || "";
-    el("editModal").classList.remove("hidden");
-  } catch (e) { alert("Gagal muat pesanan: " + e.message); }
-}
-
-el("closeEdit").onclick = () => el("editModal").classList.add("hidden");
-
-el("formEdit").onsubmit = async (ev) => {
-  ev.preventDefault();
-  const btn = $("button[type=submit]", el("formEdit"));
-  btn.disabled = true;
-  try {
-    await api("/pesanan/" + el("eId").value, {
-      method: "PATCH",
-      body: JSON.stringify({
-        nomor_pesanan: el("eNomor").value,
-        nama_pelanggan: el("eCust").value,
-        jenis_layanan: el("eLayanan").value,
-        ukuran: el("eUkuran").value,
-        jumlah: el("eJumlah").value,
-        harga_total: el("eHarga").value,
-        prioritas: el("ePrioritas").value,
-        ...(user && user.role === "produksi" ? { status_alur: el("eStatus").value } : {}),
-        deadline: el("eDeadline").value || null,
-        catatan: el("eCatatan").value || null
-      })
-    });
-    el("editModal").classList.add("hidden");
-    await loadPesanan("tblPesananRows");
-    renderDashboard();
-  } catch (e) { alert("Gagal simpan: " + e.message); }
-  finally { btn.disabled = false; }
-};
 
 /* ---------- Cari & filter status ---------- */
 const inpCari = el("inpCari");
