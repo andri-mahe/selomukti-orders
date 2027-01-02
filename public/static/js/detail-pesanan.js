@@ -79,12 +79,21 @@ function renderDetail(r) {
     // Produksi: sembunyikan Edit, tampilkan panel status
     if (editCard) editCard.style.display = "none";
     if (statusPanel) statusPanel.style.display = "";
-    if (statusSel) statusSel.value = r.status_alur || "01";
-    if (statusSel) statusSel.disabled = false;
+    // Current status tag
+    const currentTag = el("dCurrentStatusTag");
+    const stepLabel = { "01": "belum diproses", "02": "sedang dikerjakan", "03": "telah selesai" };
+    if (currentTag) {
+      currentTag.textContent = stepLabel[r.status_alur] || r.status_alur;
+      currentTag.className = "tag tag-current";
+    }
+    // Set selected radio
+    const radios = document.querySelectorAll('input[name="status_alur"]');
+    radios.forEach(rad => { rad.checked = (rad.value === (r.status_alur || "01")); });
     if (simpanBtn) {
       simpanBtn.style.display = "";
       simpanBtn.onclick = async () => {
-        const val = statusSel.value;
+        const checked = document.querySelector('input[name="status_alur"]:checked');
+        const val = checked ? checked.value : "01";
         simpanBtn.disabled = true;
         try {
           await api("/pesanan/" + r.id, { method: "PATCH", body: JSON.stringify({ status_alur: val }) });

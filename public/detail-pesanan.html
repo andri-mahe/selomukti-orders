@@ -115,17 +115,35 @@
           <!-- Produksi: Perbarui status -->
           <div class="detail-card" id="dStatusPanel" style="display:none;">
             <div class="detail-card-title">Perbarui status produksi</div>
-            <div class="dl-grid">
-              <div class="dl-row dl-row-stack">
-                <select id="dStatusSel" class="select-sm" style="width:100%;">
-                  <option value="01">belum diproses</option>
-                  <option value="02">sedang dikerjakan</option>
-                  <option value="03">telah selesai</option>
-                </select>
-              </div>
+            <div class="current-status">
+              <span class="status-label">Status saat ini:</span>
+              <span class="tag tag-current" id="dCurrentStatusTag">–</span>
             </div>
+            <div class="radio-group" id="dStatusRadios">
+              <label class="radio-option">
+                <input type="radio" name="status_alur" value="01">
+                <div class="radio-content">
+                  <div class="radio-title">belum diproses</div>
+                  <div class="radio-desc">Pesanan baru masuk, belum mulai dikerjakan.</div>
+                </div>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="status_alur" value="02">
+                <div class="radio-content">
+                  <div class="radio-title">sedang dikerjakan</div>
+                  <div class="radio-desc">Pesanan sedang dalam proses produksi.</div>
+                </div>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="status_alur" value="03">
+                <div class="radio-content">
+                  <div class="radio-title">telah selesai</div>
+                  <div class="radio-desc">Pesanan sudah selesai dan siap diambil.</div>
+                </div>
+              </label>
+            </div>
+            <p class="detail-note">Catatan: memilih "telah selesai" akan memindahkan pesanan keluar dari antrean aktif, namun data tetap dapat dicari.</p>
             <button type="button" class="btn primary" id="dSimpanStatus" style="margin-top:12px;width:100%;">Simpan status</button>
-            <p class="detail-note" style="margin-top:12px;">Status "telah selesai" akan memindahkan pesanan keluar antrean aktif, namun data tetap dapat dicari.</p>
           </div>
         </div>
       </div>

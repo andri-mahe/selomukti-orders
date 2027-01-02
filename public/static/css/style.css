@@ -806,6 +806,29 @@ table td { min-height: 40px; }
 .dl-row-stack { display: flex; flex-direction: column; gap: 6px; }
 .detail-note { font-size: 12px; color: #666; margin-top: 10px; }
 
+/* Radio status produksi */
+.current-status { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 14px; }
+.current-status .status-label { color: var(--muted); font-weight: 600; }
+.tag-current { background: #00AFEF; color: #fff; border: 1px solid #00AFEF; }
+.radio-group { display: flex; flex-direction: column; gap: 10px; }
+.radio-option {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px;
+  background: #fff; cursor: pointer; transition: all .15s ease;
+}
+.radio-option:hover { border-color: #00AFEF; }
+.radio-option input[type="radio"] {
+  width: 18px; height: 18px; margin-top: 2px;
+  accent-color: #00AFEF; cursor: pointer; flex: 0 0 auto;
+}
+.radio-option:has(input:checked) {
+  border-color: #00AFEF; background: #E1F4FB;
+}
+.radio-content { flex: 1; }
+.radio-title { font-size: 15px; font-weight: 700; color: var(--ink); font-family: var(--font); }
+.radio-desc { font-size: 13px; color: var(--muted); margin-top: 2px; font-family: var(--font); }
+.radio-option:has(input:checked) .radio-title { color: #006583; }
+
 /* pastikan panel status lebar penuh di sisi kanan */
 @media (max-width: 900px) {
   .detail-grid-2 { grid-template-columns: 1fr; }
