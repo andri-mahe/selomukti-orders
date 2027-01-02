@@ -66,7 +66,7 @@ async function loadAntreanAktif() {
       const info2 = el("tblPesananInfo2"); if (info2) info2.textContent = "Pesanan selesai tidak ditampilkan di antrean aktif.";
       return;
     }
-    const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
+    const stepLabel = { "01": "belum diproses", "02": "sedang dikerjakan", "03": "telah selesai" };
     active.forEach(r => {
       const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
       const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";

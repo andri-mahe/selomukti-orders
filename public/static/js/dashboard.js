@@ -54,7 +54,7 @@ async function loadAntreanAktif() {
       el("tblAntreanInfo").textContent = "Pesanan selesai tidak ditampilkan di antrean aktif.";
       return;
     }
-    const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
+    const stepLabel = { "01": "belum diproses", "02": "sedang dikerjakan", "03": "telah selesai" };
     active.forEach(r => {
       const tgl = r.deadline ? fmtDate.format(new Date(r.deadline)) : "-";
       const jam = r.jam_pengambilan || jamDefault[r.nomor_pesanan] || "";
@@ -131,7 +131,7 @@ async function loadPrioritas() {
       t.innerHTML = `<tr><td colspan="5" class="empty">Belum ada pesanan aktif</td></tr>`;
       return;
     }
-    const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
+    const stepLabel = { "01": "belum diproses", "02": "sedang dikerjakan", "03": "telah selesai" };
     active.forEach(r => {
       t.innerHTML += `<tr>
         <td class="td-id">${esc(r.nomor_pesanan)}<br><small class="td-customer">${esc(r.nama_pelanggan)}</small></td>
@@ -186,7 +186,7 @@ async function loadPesanan(tableId, statusFilter) {
       el("tblPesananInfo2") && (el("tblPesananInfo2").textContent = "Menampilkan 0 dari 0 pesanan");
       return;
     }
-    const stepLabel = { "01": "Belum diproses", "02": "Sedang dikerjakan", "03": "Telah selesai" };
+    const stepLabel = { "01": "belum diproses", "02": "sedang dikerjakan", "03": "telah selesai" };
     const fmtDate = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" });
     const jamDefault = { "PSN-001": "10:00", "PSN-002": "14:00", "PSN-003": "16:00" };
     rows.forEach(r => {
