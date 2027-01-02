@@ -119,13 +119,12 @@ function logout() {
 async function renderDashboard() {
   navTo("secDashboard");
   const ph = document.querySelector(".page-title"); const ps = document.querySelector(".page-sub");
-  if (! (user && user.role === "produksi")) {
+  const isProduksi = user && user.role === "produksi";
+  if (!isProduksi) {
     if (ph) ph.textContent = "Daftar pesanan";
     if (ps) ps.textContent = "Catat pesanan, periksa jadwal pengambilan, dan pantau prosesnya.";
-  } else {
-    el("stat03").closest(".stat-card") && (el("stat03").closest(".stat-card").style.display = "");
-    el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "none");
   }
+  el("stat03").closest(".stat-card") && (el("stat03").closest(".stat-card").style.display = "");
   try {
     const s = await api("/dashboard/stats");
     el("stat01").textContent = s.by_status.find(r => r.status_alur === "01")?.n || 0;
@@ -136,15 +135,12 @@ async function renderDashboard() {
     el("stat02").textContent = "–";
     el("stat03").textContent = "–";
   }
-  // Produksi lihat antrean aktif (diurutkan waktu pengambilan, selesai tidak muncul)
-  if (user && user.role === "produksi") {
-    await renderAntreanAktif();
-    el("stat03").closest(".stat-card") && (el("stat03").closest(".stat-card").style.display = "none");
+  if (isProduksi) {
     el("inpStatus") && (el("inpStatus").style.display = "none");
     el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "none");
+    await renderAntreanAktif();
     return;
   }
-  el("stat03").closest(".stat-card") && (el("stat03").closest(".stat-card").style.display = "");
   el("inpStatus") && (el("inpStatus").style.display = "");
   el("btnTambahPesanan") && (el("btnTambahPesanan").style.display = "");
   await loadPesanan("tblPesananRows");
